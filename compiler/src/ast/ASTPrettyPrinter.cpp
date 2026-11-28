@@ -6,21 +6,24 @@
 namespace banglascript {
 
 void ASTPrettyPrinter::print(ASTNode& root) {
-    indent_ = "";
+    indentStack_.clear();
     root.accept(*this);
 }
 
 void ASTPrettyPrinter::printIndent(bool isLast) {
-    out_ << indent_ << (isLast ? "└── " : "├── ");
+    for (const auto& s : indentStack_) {
+        out_ << s;
+    }
+    out_ << (isLast ? "└── " : "├── ");
 }
 
 void ASTPrettyPrinter::pushIndent(bool isLast) {
-    indent_ += (isLast ? "    " : "│   ");
+    indentStack_.push_back(isLast ? "    " : "│   ");
 }
 
 void ASTPrettyPrinter::popIndent() {
-    if (indent_.length() >= 4) {
-        indent_.erase(indent_.length() - 4);
+    if (!indentStack_.empty()) {
+        indentStack_.pop_back();
     }
 }
 

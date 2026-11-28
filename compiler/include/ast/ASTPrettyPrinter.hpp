@@ -35,7 +35,7 @@ public:
 
 private:
     std::ostream& out_;
-    std::string indent_;
+    std::vector<std::string> indentStack_;
 
     void printIndent(bool isLast);
     void pushIndent(bool isLast);

@@ -1,4 +1,4 @@
-kaj isPrime(sonkha n) {
+kaj sotti isPrime(sonkha n) {
     jodi (n <= 1) {
         ferot false;
     }
@@ -15,9 +15,7 @@ kaj isPrime(sonkha n) {
 
     ferot true;
 }
-
-
-kaj fibonacci(sonkha n) {
+kaj sonkha fibonacci(sonkha n) {
     jodi (n <= 0) {
         ferot 0;
     }
@@ -30,7 +28,7 @@ kaj fibonacci(sonkha n) {
 }
 
 
-kaj countPrimes(sonkha limit) {
+kaj sonkha countPrimes(sonkha limit) {
     sonkha count = 0;
     sonkha number = 2;
 
@@ -47,7 +45,7 @@ kaj countPrimes(sonkha limit) {
 }
 
 
-kaj analyze(sonkha limit) {
+kaj shunno analyze(sonkha limit) {
 
     dekhao("========== BANGLASCRIPT ANALYZER ==========");
 
@@ -86,7 +84,8 @@ kaj analyze(sonkha limit) {
 
 dekhao("Enter upper limit:");
 
-sonkha max = nao();
+sonkha max = 0;
+nao(max);
 
 jodi (max < 2) {
     dekhao("Invalid input!");

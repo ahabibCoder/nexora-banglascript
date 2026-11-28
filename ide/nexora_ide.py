@@ -359,7 +359,7 @@ class NexoraIDE:
 
         try:
             cmd = [self.executable, "run", temp_file]
-            result = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8")
+            result = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace")
             
             output = result.stdout
             errors = result.stderr
@@ -388,7 +388,7 @@ class NexoraIDE:
 
         try:
             cmd = [self.executable, "check", temp_file]
-            result = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8")
+            result = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace")
             
             output = result.stdout + result.stderr
             self.console_text.insert(tk.END, output)
@@ -408,7 +408,7 @@ class NexoraIDE:
 
         try:
             cmd = [self.executable, "ast", temp_file]
-            result = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8")
+            result = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace")
             self.ast_text.insert(tk.END, result.stdout or result.stderr)
             self.status_bar.config(text="Abstract Syntax Tree (AST) Generated", bg="#107c41")
         finally:
@@ -422,7 +422,7 @@ class NexoraIDE:
 
         try:
             cmd = [self.executable, "tac", temp_file, "--opt"]
-            result = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8")
+            result = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace")
             self.tac_text.insert(tk.END, result.stdout or result.stderr)
             self.status_bar.config(text="Three-Address Code (TAC) Generated", bg="#107c41")
         finally:

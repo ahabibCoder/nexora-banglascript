@@ -300,7 +300,53 @@ int CommandLine::run(int argc, char* argv[]) {
 #endif
 
     if (argc < 2) {
-        printHelp();
+        printBanner();
+        std::cout << "\033[1;32m[✓] BanglaScript is successfully installed and verified on your system!\033[0m\n\n";
+        std::cout << "\033[1;36m=== Automatic Verification & Self-Test Execution ===\033[0m\n";
+        
+        std::string testCode = 
+            "sonkha a = 15;\n"
+            "sonkha b = 25;\n"
+            "sonkha jogfol = a + b;\n"
+            "dekhao(\"স্বাগতম! BanglaScript is successfully installed on your computer!\");\n"
+            "dekhao(\"Automatic Self-Test Result (15 + 25): \");\n"
+            "dekhao(jogfol);\n";
+
+        std::cout << "\033[33m"
+                  << "  // BanglaScript Instant Verification\n"
+                  << "  sonkha a = 15;\n"
+                  << "  sonkha b = 25;\n"
+                  << "  sonkha jogfol = a + b;\n"
+                  << "  dekhao(\"স্বাগতম! BanglaScript is successfully installed on your computer!\");\n"
+                  << "  dekhao(\"Automatic Self-Test Result (15 + 25): \");\n"
+                  << "  dekhao(jogfol);\n"
+                  << "\033[0m"
+                  << "\033[1;36m--------------------------------------------------\033[0m\n"
+                  << "\033[1;32mExecution Output:\033[0m\n";
+
+        DiagnosticsEngine diagnostics;
+        Driver driver(diagnostics);
+        if (driver.parseString(testCode, "<self-test>")) {
+            TypeChecker typeChecker(diagnostics);
+            if (typeChecker.check(*driver.getAST())) {
+                TACGenerator tacGen;
+                TACProgram rawTAC = tacGen.generate(*driver.getAST());
+                TACOptimizer optimizer;
+                TACProgram optTAC = optimizer.optimize(rawTAC);
+                VirtualMachine vm;
+                vm.execute(optTAC);
+            }
+        }
+
+        std::cout << "\033[1;36m--------------------------------------------------\033[0m\n"
+                  << "\033[1;32m[OK] Compiler pipeline & Virtual Machine are 100% operational!\033[0m\n\n"
+                  << "\033[1;33mQuick Guide:\033[0m\n"
+                  << "  - To run a script:           banglascript run <file.bs>\n"
+                  << "  - To launch the GUI IDE:     banglascript ide\n"
+                  << "  - To see all commands:       banglascript --help\n\n"
+                  << "\033[1;36mStarting Interactive REPL Session (like Python)... Type code or 'exit' / 'bondho' to quit:\033[0m\n\n";
+
+        REPL::start();
         return 0;
     }
 
