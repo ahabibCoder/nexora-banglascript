@@ -19,20 +19,29 @@ function activate(context) {
     context.subscriptions.push(runStatusBarItem);
     // Register Commands
     context.subscriptions.push(vscode.commands.registerCommand('banglascript.run', () => runCurrentFile(context)), vscode.commands.registerCommand('banglascript.check', () => checkCurrentFile(context)), vscode.commands.registerCommand('banglascript.compile', () => compileCurrentFile(context)), vscode.commands.registerCommand('banglascript.ast', () => showAST(context)), vscode.commands.registerCommand('banglascript.tac', () => showTAC(context)));
-    // Update status bar item on editor switch
+    // Update status bar item and diagnostics on editor switch
     context.subscriptions.push(vscode.window.onDidChangeActiveTextEditor(editor => {
         updateStatusBarItem(editor);
+        if (editor && (editor.document.languageId === 'banglascript' || editor.document.fileName.endsWith('.bs'))) {
+            runDiagnostics(editor.document);
+        }
+    }));
+    // Validate on file open
+    context.subscriptions.push(vscode.workspace.onDidOpenTextDocument(document => {
+        if (document.languageId === 'banglascript' || document.fileName.endsWith('.bs')) {
+            runDiagnostics(document);
+        }
     }));
     // Validate on file save
     context.subscriptions.push(vscode.workspace.onDidSaveTextDocument(document => {
-        if (document.languageId === 'banglascript') {
+        if (document.languageId === 'banglascript' || document.fileName.endsWith('.bs')) {
             runDiagnostics(document);
         }
     }));
     // Initial check for active editor
     if (vscode.window.activeTextEditor) {
         updateStatusBarItem(vscode.window.activeTextEditor);
-        if (vscode.window.activeTextEditor.document.languageId === 'banglascript') {
+        if (vscode.window.activeTextEditor.document.languageId === 'banglascript' || vscode.window.activeTextEditor.document.fileName.endsWith('.bs')) {
             runDiagnostics(vscode.window.activeTextEditor.document);
         }
     }
@@ -140,15 +149,17 @@ function runDiagnostics(document, showSuccessNotification = false) {
     cp.exec(`"${exe}" check "${filePath}"`, (err, stdout, stderr) => {
         const diagnostics = [];
         if (err) {
-            const output = stderr || stdout;
-            // Parse error lines: <file>:<line>:<col>: error: <msg>
-            const regex = /([^:\n]+):(\d+):(\d+):\s*(error|warning):\s*(.*)/g;
+            const rawOutput = (stderr || '') + '\n' + (stdout || '');
+            // Strip ANSI escape sequences:
+            const cleanOutput = rawOutput.replace(/\x1b\[[0-9;]*[a-zA-Z]/g, '').replace(/\r/g, '');
+            // Parse error lines: <file>:<line>:<col>: (error|warning): <msg>
+            const regex = /(?:^|\n)(?:[a-zA-Z]:)?[^:\n]+:(\d+):(\d+):\s*(error|warning):\s*([^\n]+)/g;
             let match;
-            while ((match = regex.exec(output)) !== null) {
-                const line = Math.max(0, parseInt(match[2], 10) - 1);
-                const col = Math.max(0, parseInt(match[3], 10) - 1);
-                const severity = match[4] === 'warning' ? vscode.DiagnosticSeverity.Warning : vscode.DiagnosticSeverity.Error;
-                const message = match[5];
+            while ((match = regex.exec(cleanOutput)) !== null) {
+                const line = Math.max(0, parseInt(match[1], 10) - 1);
+                const col = Math.max(0, parseInt(match[2], 10) - 1);
+                const severity = match[3] === 'warning' ? vscode.DiagnosticSeverity.Warning : vscode.DiagnosticSeverity.Error;
+                const message = match[4].trim();
                 const range = new vscode.Range(line, col, line, col + 10);
                 diagnostics.push(new vscode.Diagnostic(range, message, severity));
             }

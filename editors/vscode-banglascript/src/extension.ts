@@ -183,15 +183,17 @@ function runDiagnostics(document: vscode.TextDocument, showSuccessNotification =
         const diagnostics: vscode.Diagnostic[] = [];
 
         if (err) {
-            const output = stderr || stdout;
-            // Parse error lines: <file>:<line>:<col>: error: <msg>
-            const regex = /([^:\n]+):(\d+):(\d+):\s*(error|warning):\s*(.*)/g;
+            const rawOutput = (stderr || '') + '\n' + (stdout || '');
+            // Strip ANSI escape sequences:
+            const cleanOutput = rawOutput.replace(/\x1b\[[0-9;]*[a-zA-Z]/g, '').replace(/\r/g, '');
+            // Parse error lines: <file>:<line>:<col>: (error|warning): <msg>
+            const regex = /(?:^|\n)(?:[a-zA-Z]:)?[^:\n]+:(\d+):(\d+):\s*(error|warning):\s*([^\n]+)/g;
             let match;
-            while ((match = regex.exec(output)) !== null) {
-                const line = Math.max(0, parseInt(match[2], 10) - 1);
-                const col = Math.max(0, parseInt(match[3], 10) - 1);
-                const severity = match[4] === 'warning' ? vscode.DiagnosticSeverity.Warning : vscode.DiagnosticSeverity.Error;
-                const message = match[5];
+            while ((match = regex.exec(cleanOutput)) !== null) {
+                const line = Math.max(0, parseInt(match[1], 10) - 1);
+                const col = Math.max(0, parseInt(match[2], 10) - 1);
+                const severity = match[3] === 'warning' ? vscode.DiagnosticSeverity.Warning : vscode.DiagnosticSeverity.Error;
+                const message = match[4].trim();
 
                 const range = new vscode.Range(line, col, line, col + 10);
                 diagnostics.push(new vscode.Diagnostic(range, message, severity));

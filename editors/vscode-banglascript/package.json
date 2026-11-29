@@ -24,6 +24,10 @@
     "bs"
   ],
   "main": "./out/extension.js",
+  "activationEvents": [
+    "onLanguage:banglascript",
+    "workspaceContains:**/*.bs"
+  ],
   "contributes": {
     "languages": [
       {
@@ -87,22 +91,29 @@
       }
     ],
     "menus": {
+      "editor/title": [
+        {
+          "command": "banglascript.run",
+          "when": "resourceExtname == .bs || editorLangId == banglascript",
+          "group": "navigation"
+        }
+      ],
       "editor/title/run": [
         {
           "command": "banglascript.run",
-          "when": "resourceExtname == .bs",
+          "when": "resourceExtname == .bs || editorLangId == banglascript",
           "group": "navigation"
         }
       ],
       "editor/context": [
         {
           "command": "banglascript.run",
-          "when": "resourceExtname == .bs",
+          "when": "resourceExtname == .bs || editorLangId == banglascript",
           "group": "1_modification"
         },
         {
           "command": "banglascript.check",
-          "when": "resourceExtname == .bs",
+          "when": "resourceExtname == .bs || editorLangId == banglascript",
           "group": "1_modification"
         }
       ]
