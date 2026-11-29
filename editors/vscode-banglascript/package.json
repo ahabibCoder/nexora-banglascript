@@ -24,10 +24,6 @@
     "bs"
   ],
   "main": "./out/extension.js",
-  "activationEvents": [
-    "onLanguage:banglascript",
-    "workspaceContains:**/*.bs"
-  ],
   "contributes": {
     "languages": [
       {
