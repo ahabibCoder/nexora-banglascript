@@ -51,14 +51,16 @@ Both English transliteration (standard CLI/keyboard) and native Bengali script k
 | `bakya` | `বাক্য` | String type specifier |
 | `sotti` | `সত্যি` | Boolean type specifier |
 | `shunno` | `শূন্য` | Void return specifier |
+| `dhoro` | `ধরো` | Automatic type inference variable declaration |
 | `jodi` | `যদি` | Conditional `if` branch |
 | `nahole` | `নাহলে` | Conditional `else` branch |
-| `jotokhon` | `যতক্ষণ` | `while` loop iteration |
-| `bondho` | `বন্ধ` | `break` loop termination |
-| `chaliyejao` | `চালিয়েযাও` | `continue` next iteration |
+| `jotokhon` / `jotokkhon` | `যতক্ষণ` | `while` loop iteration |
+| `ghuriye` | `ঘুরিয়ে` | `for` loop iteration (`ghuriye (dhoro i = 0; i < n; i = i + 1)`) |
+| `bondho` / `thamo` | `বন্ধ` / `থামো` | `break` loop termination |
+| `chaliyejao` / `chharo` | `চালিয়েযাও` / `ছাড়ো` | `continue` next iteration |
 | `kaj` | `কাজ` | Function declaration |
-| `ferot` | `ফেরত` | Function `return` statement |
-| `dekhao` | `দেখাও` | Standard output statement |
+| `ferot` / `ferao` | `ফেরত` / `ফেরাও` | Function `return` statement |
+| `dekhao` / `dekho` | `দেখাও` / `দেখো` | Standard output statement (supports multiple arguments) |
 | `nao` | `নাও` | Standard input statement |
 | `true` / `sotti` | `সত্য` / `সত্যি` | Boolean true literal |
 | `false` / `mittha` | `মিথ্যা` | Boolean false literal |
@@ -115,6 +117,7 @@ jodi (score >= 90) {
 ```
 
 ### 5.3 Loops with Break and Continue
+#### While Loop (`jotokhon`):
 ```javascript
 sonkha count = 0;
 
@@ -130,7 +133,28 @@ jotokhon (count < 10) {
 }
 ```
 
-### 5.4 Functions & Recursion
+#### For Loop (`ghuriye`):
+```javascript
+ghuriye (dhoro i = 0; i < 5; i = i + 1) {
+    dekhao("Iteration:", i);
+}
+```
+
+### 5.4 Arrays (1D & 2D)
+```javascript
+// 1D Array with initializer:
+sonkha nums[5] = {10, 20, 30, 40, 50};
+dekhao(nums[0]); // 10
+
+// 2D Array / Matrix:
+sonkha grid[3][3];
+grid[0][0] = 1;
+grid[1][1] = 5;
+grid[2][2] = 9;
+dekhao(grid[1][1]); // 5
+```
+
+### 5.5 Functions & Recursion
 ```javascript
 kaj jog(sonkha a, sonkha b) {
     ferot a + b;
@@ -151,5 +175,12 @@ dekhao(res); // prints 120
 
 ## 6. Standard Library & Built-in I/O
 
-- `dekhao(expr);` — Prints value followed by a newline to standard output.
+- `dekhao(...)` / `dekho(...)` — Prints values (supports multiple expressions separated by commas) followed by a newline.
 - `nao(variable);` — Reads a value corresponding to the variable's type from standard input.
+
+### 6.1 Extended Standard Library (45+ Functions)
+- **Math:** `borgomul(x)`, `ghat(b, e)`, `niche(x)`, `upore(x)`, `kache(x)`, `niratek(x)`, `choto(a, b)`, `boro(a, b)`, `lotto()`, `sin_kon(x)`, `cos_kon(x)`, `tan_kon(x)`, `log_man(x)`
+- **Strings & Collections:** `dorghyo(s)`, `kato(s, ...)`, `boroHater(s)`, `chotoHater(s)`, `chhanto(s)`, `chhanto_shuru(s)`, `chhanto_shesh(s)`, `khojo(s, sub)`, `shesh_khojo(s, sub)`, `angsho(s, start, end)`, `bodlo(s, old, new)`, `ache_text(s, part)`, `shuru_diye(s, p)`, `shesh_diye(s, p)`, `baro(s, n)`, `okkhor(s, i)`, `okkhor_code(s, i)`, `tulona_text(a, b)`
+- **Type Conversions:** `lipi(val)`, `purno_sonkhya(val)`, `doshomik_sonkhya(val)`, `dhoron(val)`, `bondho_program(code)`
+- **File System:** `poro(path)`, `lekho(path, data)`, `joro_lekho(path, data)`, `ache_ki(path)`, `file_akar(path)`, `folder_banao(path)`, `muke_felo(path)`, `file_rename(old, new)`, `kaj_directory()`
+- **System & Environment:** `somoy()`, `tarikh_ekhon()`, `shomoy_ekhon()`, `process_ghum(ms)`, `os_naam()`, `bibhag()`, `cpu_sonkha()`, `poribesh(name)`, `chalan(cmd)`
