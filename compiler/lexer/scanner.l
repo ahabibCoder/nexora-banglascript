@@ -5,8 +5,19 @@
 #include "parser/Driver.hpp"
 #include "parser.tab.hpp"
 
-#if defined(_WIN32) && !defined(strdup)
-#define strdup _strdup
+#if defined(_WIN32)
+  #ifndef strdup
+    #define strdup _strdup
+  #endif
+  #include <io.h>
+  #ifndef isatty
+    #define isatty _isatty
+  #endif
+  #ifndef fileno
+    #define fileno _fileno
+  #endif
+#else
+  #include <unistd.h>
 #endif
 
 static int64_t parse_bengali_or_ascii_int(const char* text) {
@@ -62,6 +73,7 @@ static char* unescape_string(const char* text, int len) {
 %option noyywrap
 %option yylineno
 %option nounistd
+%option never-interactive
 
 /* Whitespace & Newlines */
 WS          [ \t\r]+
