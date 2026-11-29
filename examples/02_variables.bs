@@ -1,5 +1,3 @@
-// 02_variables.bs - Primitive data types & operations in BanglaScript
-
 sonkha age = 22;
 dosomik price = 125.50;
 bakya name = "Hujaifa";
