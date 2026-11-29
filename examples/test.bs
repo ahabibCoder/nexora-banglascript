@@ -6,8 +6,6 @@ kaj factorial(sonkha n) {
 
     ferot n * factorial(n - 1);
 }
-
-
 kaj gcd(sonkha a, sonkha b) {
     jotokhon (b != 0) {
         sonkha temp = b;
