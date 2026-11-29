@@ -64,23 +64,23 @@
 #define YYPULL 1
 
 /* "%code top" blocks.  */
-#line 1 "parser/parser.y"
+#line 1 "compiler/parser/parser.y"
 
 #include <iostream>
 #include <string>
 #include <vector>
 #include <memory>
 
-#line 75 "generated/parser.tab.cpp"
+#line 75 "compiler/generated/parser.tab.cpp"
 
 
 
 /* First part of user prologue.  */
-#line 23 "parser/parser.y"
+#line 23 "compiler/parser/parser.y"
 
 #include "parser/Driver.hpp"
 
-#line 84 "generated/parser.tab.cpp"
+#line 84 "compiler/generated/parser.tab.cpp"
 
 # ifndef YY_CAST
 #  ifdef __cplusplus
@@ -150,33 +150,37 @@ enum yysymbol_kind_t
   YYSYMBOL_TOKEN_RPAREN = 39,              /* ")"  */
   YYSYMBOL_TOKEN_LBRACE = 40,              /* "{"  */
   YYSYMBOL_TOKEN_RBRACE = 41,              /* "}"  */
-  YYSYMBOL_TOKEN_COMMA = 42,               /* ","  */
-  YYSYMBOL_TOKEN_SEMICOLON = 43,           /* ";"  */
-  YYSYMBOL_LOWER_THAN_ELSE = 44,           /* LOWER_THAN_ELSE  */
-  YYSYMBOL_UMINUS = 45,                    /* UMINUS  */
-  YYSYMBOL_YYACCEPT = 46,                  /* $accept  */
-  YYSYMBOL_root = 47,                      /* root  */
-  YYSYMBOL_items = 48,                     /* items  */
-  YYSYMBOL_item = 49,                      /* item  */
-  YYSYMBOL_type = 50,                      /* type  */
-  YYSYMBOL_function_decl = 51,             /* function_decl  */
-  YYSYMBOL_param_list = 52,                /* param_list  */
-  YYSYMBOL_params = 53,                    /* params  */
-  YYSYMBOL_statement = 54,                 /* statement  */
-  YYSYMBOL_var_decl = 55,                  /* var_decl  */
-  YYSYMBOL_if_statement = 56,              /* if_statement  */
-  YYSYMBOL_while_statement = 57,           /* while_statement  */
-  YYSYMBOL_break_statement = 58,           /* break_statement  */
-  YYSYMBOL_continue_statement = 59,        /* continue_statement  */
-  YYSYMBOL_return_statement = 60,          /* return_statement  */
-  YYSYMBOL_print_statement = 61,           /* print_statement  */
-  YYSYMBOL_input_statement = 62,           /* input_statement  */
-  YYSYMBOL_expr_statement = 63,            /* expr_statement  */
-  YYSYMBOL_block = 64,                     /* block  */
-  YYSYMBOL_statement_list = 65,            /* statement_list  */
-  YYSYMBOL_expression = 66,                /* expression  */
-  YYSYMBOL_arg_list = 67,                  /* arg_list  */
-  YYSYMBOL_args = 68                       /* args  */
+  YYSYMBOL_TOKEN_LBRACKET = 42,            /* "["  */
+  YYSYMBOL_TOKEN_RBRACKET = 43,            /* "]"  */
+  YYSYMBOL_TOKEN_COMMA = 44,               /* ","  */
+  YYSYMBOL_TOKEN_SEMICOLON = 45,           /* ";"  */
+  YYSYMBOL_LOWER_THAN_ELSE = 46,           /* LOWER_THAN_ELSE  */
+  YYSYMBOL_UMINUS = 47,                    /* UMINUS  */
+  YYSYMBOL_YYACCEPT = 48,                  /* $accept  */
+  YYSYMBOL_root = 49,                      /* root  */
+  YYSYMBOL_items = 50,                     /* items  */
+  YYSYMBOL_item = 51,                      /* item  */
+  YYSYMBOL_type = 52,                      /* type  */
+  YYSYMBOL_function_decl = 53,             /* function_decl  */
+  YYSYMBOL_param_list = 54,                /* param_list  */
+  YYSYMBOL_params = 55,                    /* params  */
+  YYSYMBOL_statement = 56,                 /* statement  */
+  YYSYMBOL_var_decl = 57,                  /* var_decl  */
+  YYSYMBOL_flat_init_list = 58,            /* flat_init_list  */
+  YYSYMBOL_flat_init_rows = 59,            /* flat_init_rows  */
+  YYSYMBOL_if_statement = 60,              /* if_statement  */
+  YYSYMBOL_while_statement = 61,           /* while_statement  */
+  YYSYMBOL_break_statement = 62,           /* break_statement  */
+  YYSYMBOL_continue_statement = 63,        /* continue_statement  */
+  YYSYMBOL_return_statement = 64,          /* return_statement  */
+  YYSYMBOL_print_statement = 65,           /* print_statement  */
+  YYSYMBOL_input_statement = 66,           /* input_statement  */
+  YYSYMBOL_expr_statement = 67,            /* expr_statement  */
+  YYSYMBOL_block = 68,                     /* block  */
+  YYSYMBOL_statement_list = 69,            /* statement_list  */
+  YYSYMBOL_expression = 70,                /* expression  */
+  YYSYMBOL_arg_list = 71,                  /* arg_list  */
+  YYSYMBOL_args = 72                       /* args  */
 };
 typedef enum yysymbol_kind_t yysymbol_kind_t;
 
@@ -507,19 +511,19 @@ union yyalloc
 /* YYFINAL -- State number of the termination state.  */
 #define YYFINAL  3
 /* YYLAST -- Last index in YYTABLE.  */
-#define YYLAST   358
+#define YYLAST   463
 
 /* YYNTOKENS -- Number of terminals.  */
-#define YYNTOKENS  46
+#define YYNTOKENS  48
 /* YYNNTS -- Number of nonterminals.  */
-#define YYNNTS  23
+#define YYNNTS  25
 /* YYNRULES -- Number of rules.  */
-#define YYNRULES  70
+#define YYNRULES  84
 /* YYNSTATES -- Number of states.  */
-#define YYNSTATES  130
+#define YYNSTATES  173
 
 /* YYMAXUTOK -- Last valid token kind.  */
-#define YYMAXUTOK   300
+#define YYMAXUTOK   302
 
 
 /* YYTRANSLATE(TOKEN-NUM) -- Symbol number corresponding to TOKEN-NUM
@@ -563,21 +567,22 @@ static const yytype_int8 yytranslate[] =
       15,    16,    17,    18,    19,    20,    21,    22,    23,    24,
       25,    26,    27,    28,    29,    30,    31,    32,    33,    34,
       35,    36,    37,    38,    39,    40,    41,    42,    43,    44,
-      45
+      45,    46,    47
 };
 
 #if YYDEBUG
 /* YYRLINE[YYN] -- Source line where rule number YYN was defined.  */
 static const yytype_int16 yyrline[] =
 {
-       0,   125,   125,   129,   130,   134,   138,   145,   146,   147,
-     148,   149,   153,   162,   174,   175,   179,   186,   195,   196,
-     197,   198,   199,   200,   201,   202,   203,   204,   208,   214,
-     223,   227,   234,   241,   248,   255,   259,   266,   273,   282,
-     289,   298,   301,   309,   315,   319,   323,   327,   331,   335,
-     339,   343,   347,   351,   355,   359,   363,   367,   371,   375,
-     382,   386,   392,   396,   400,   406,   410,   417,   418,   422,
-     428
+       0,   127,   127,   131,   132,   136,   140,   147,   148,   149,
+     150,   151,   155,   164,   176,   177,   181,   188,   197,   198,
+     199,   200,   201,   202,   203,   204,   205,   206,   210,   216,
+     222,   229,   237,   244,   255,   260,   268,   272,   283,   287,
+     294,   301,   308,   315,   319,   326,   333,   342,   349,   358,
+     361,   369,   375,   379,   383,   387,   391,   395,   399,   403,
+     407,   411,   415,   419,   423,   427,   431,   435,   442,   446,
+     454,   463,   471,   480,   486,   490,   494,   500,   504,   508,
+     512,   519,   520,   524,   530
 };
 #endif
 
@@ -600,13 +605,13 @@ static const char *const yytname[] =
   "\"kaj\"", "\"ferot\"", "\"dekhao\"", "\"nao\"", "\"true\"", "\"false\"",
   "\"+\"", "\"-\"", "\"*\"", "\"/\"", "\"%\"", "\"=\"", "\"==\"", "\"!=\"",
   "\"<\"", "\"<=\"", "\">\"", "\">=\"", "\"&&\"", "\"||\"", "\"!\"",
-  "\"(\"", "\")\"", "\"{\"", "\"}\"", "\",\"", "\";\"", "LOWER_THAN_ELSE",
-  "UMINUS", "$accept", "root", "items", "item", "type", "function_decl",
-  "param_list", "params", "statement", "var_decl", "if_statement",
-  "while_statement", "break_statement", "continue_statement",
-  "return_statement", "print_statement", "input_statement",
-  "expr_statement", "block", "statement_list", "expression", "arg_list",
-  "args", YY_NULLPTR
+  "\"(\"", "\")\"", "\"{\"", "\"}\"", "\"[\"", "\"]\"", "\",\"", "\";\"",
+  "LOWER_THAN_ELSE", "UMINUS", "$accept", "root", "items", "item", "type",
+  "function_decl", "param_list", "params", "statement", "var_decl",
+  "flat_init_list", "flat_init_rows", "if_statement", "while_statement",
+  "break_statement", "continue_statement", "return_statement",
+  "print_statement", "input_statement", "expr_statement", "block",
+  "statement_list", "expression", "arg_list", "args", YY_NULLPTR
 };
 
 static const char *
@@ -616,7 +621,7 @@ yysymbol_name (yysymbol_kind_t yysymbol)
 }
 #endif
 
-#define YYPACT_NINF (-107)
+#define YYPACT_NINF (-163)
 
 #define yypact_value_is_default(Yyn) \
   ((Yyn) == YYPACT_NINF)
@@ -630,19 +635,24 @@ yysymbol_name (yysymbol_kind_t yysymbol)
    STATE-NUM.  */
 static const yytype_int16 yypact[] =
 {
-    -107,    12,   140,  -107,  -107,  -107,  -107,   -15,  -107,  -107,
-    -107,  -107,  -107,   -24,   -23,   -18,   -13,   159,    60,    18,
-      21,  -107,  -107,     0,     0,     0,  -107,  -107,    54,  -107,
-    -107,  -107,  -107,  -107,  -107,  -107,  -107,  -107,  -107,  -107,
-    -107,   196,     0,     0,     0,     0,  -107,  -107,    23,    61,
-    -107,   211,     0,    62,  -107,  -107,   241,   101,   -27,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,  -107,   309,   309,    30,    28,   258,   275,   164,
-      34,  -107,   292,    35,  -107,  -107,  -107,     0,  -107,    -8,
-      -8,  -107,  -107,  -107,     8,     8,   180,   180,   180,   180,
-     103,   323,  -107,     0,   178,   178,    67,    36,    37,   164,
-      40,    42,   226,   309,    64,  -107,  -107,    38,   164,    41,
-    -107,  -107,  -107,   178,  -107,    80,    38,  -107,  -107,  -107
+    -163,     4,   189,  -163,  -163,  -163,  -163,    90,  -163,  -163,
+    -163,  -163,  -163,   -24,    -4,    -7,    13,   140,    56,    25,
+      26,  -163,  -163,   249,   249,   249,  -163,  -163,    62,  -163,
+    -163,  -163,  -163,  -163,  -163,  -163,  -163,  -163,  -163,  -163,
+    -163,   -14,   249,   249,   249,   249,   249,  -163,  -163,    35,
+      68,    46,  -163,   265,   249,    66,  -163,  -163,   329,   150,
+      53,   249,   249,   249,   249,   249,   249,   249,   249,   249,
+     249,   249,   249,   249,  -163,   414,   414,    50,    41,   299,
+     346,   363,   112,    58,   105,  -163,   380,    96,  -163,   397,
+    -163,  -163,  -163,   249,    88,  -163,   194,   194,  -163,  -163,
+    -163,   191,   191,   233,   233,   233,   233,   152,   428,  -163,
+     249,    37,   227,   227,    93,    73,    70,   112,    85,    91,
+    -163,   282,    74,   414,   249,   249,   124,  -163,  -163,   100,
+     112,   102,  -163,  -163,  -163,    55,   414,   314,   227,  -163,
+     157,   100,   127,   170,  -163,   161,  -163,  -163,  -163,   249,
+     137,   249,   -11,   414,    -5,   414,   167,   249,   162,  -163,
+    -163,   414,   188,   249,    -9,    -2,   195,   204,  -163,  -163,
+     249,    72,  -163
 };
 
 /* YYDEFACT[STATE-NUM] -- Default reduction number in state STATE-NUM.
@@ -650,35 +660,40 @@ static const yytype_int16 yypact[] =
    means the default is an error.  */
 static const yytype_int8 yydefact[] =
 {
-       3,     0,     2,     1,    62,    63,    64,    61,     7,     8,
+       3,     0,     2,     1,    74,    75,    76,    73,     7,     8,
        9,    10,    11,     0,     0,     0,     0,     0,     0,     0,
-       0,    65,    66,     0,     0,     0,    41,     4,     0,     5,
+       0,    77,    78,     0,     0,     0,    49,     4,     0,     5,
        6,    18,    19,    20,    21,    22,    23,    24,    25,    26,
-      27,     0,     0,    67,     0,     0,    33,    34,     0,     0,
-      35,     0,     0,     0,    57,    58,     0,     0,     0,     0,
+      27,     0,     0,    81,     0,     0,     0,    41,    42,     0,
+       0,     0,    43,     0,     0,     0,    65,    66,     0,     0,
        0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,    39,    43,    69,     0,    68,     0,     0,    14,
-       0,    36,     0,     0,    60,    40,    42,     0,    28,    44,
-      45,    46,    47,    48,    49,    50,    51,    52,    53,    54,
-      55,    56,    59,     0,     0,     0,     0,     0,    15,    14,
-       0,     0,     0,    70,    30,    32,    16,     0,     0,     0,
-      37,    38,    29,     0,    13,     0,     0,    31,    17,    12
+       0,     0,     0,     0,    47,    51,    83,     0,    82,     0,
+       0,     0,    14,     0,     0,    44,     0,    73,    79,     0,
+      68,    48,    50,     0,     0,    28,    52,    53,    54,    55,
+      56,    57,    58,    59,    60,    61,    62,    63,    64,    67,
+       0,    71,     0,     0,     0,     0,    15,    14,     0,     0,
+      80,     0,     0,    84,     0,     0,    38,    40,    16,     0,
+       0,     0,    45,    46,    29,     0,    69,     0,     0,    13,
+       0,     0,     0,     0,    30,    72,    39,    17,    12,     0,
+       0,     0,     0,    34,     0,    70,     0,     0,     0,    32,
+      31,    35,     0,     0,     0,     0,     0,     0,    36,    33,
+       0,     0,    37
 };
 
 /* YYPGOTO[NTERM-NUM].  */
-static const yytype_int8 yypgoto[] =
+static const yytype_int16 yypgoto[] =
 {
-    -107,  -107,  -107,  -107,   -17,  -107,   -21,  -107,   -47,  -107,
-    -107,  -107,  -107,  -107,  -107,  -107,  -107,  -107,  -106,  -107,
-     -16,  -107,  -107
+    -163,  -163,  -163,  -163,   -15,  -163,   133,  -163,   -56,  -163,
+    -162,  -163,  -163,  -163,  -163,  -163,  -163,  -163,  -163,  -163,
+    -100,  -163,   -18,  -163,  -163
 };
 
 /* YYDEFGOTO[NTERM-NUM].  */
-static const yytype_int8 yydefgoto[] =
+static const yytype_uint8 yydefgoto[] =
 {
-       0,     1,     2,    27,    28,    29,   107,   108,    30,    31,
-      32,    33,    34,    35,    36,    37,    38,    39,    40,    57,
-      41,    75,    76
+       0,     1,     2,    27,    28,    29,   115,   116,    30,    31,
+     152,   164,    32,    33,    34,    35,    36,    37,    38,    39,
+      40,    59,    41,    77,    78
 };
 
 /* YYTABLE[YYPACT[STATE-NUM]] -- What to do in state STATE-NUM.  If
@@ -686,114 +701,142 @@ static const yytype_int8 yydefgoto[] =
    number is the opposite.  If YYTABLE_NINF, syntax error.  */
 static const yytype_uint8 yytable[] =
 {
-      49,    87,    51,     4,     5,     6,     7,    54,    55,    56,
-      86,   124,     3,    42,    44,    45,    88,    61,    62,    63,
-     129,    21,    22,    43,    23,    46,    73,    74,    77,    78,
-      47,    59,    60,    61,    62,    63,    82,    24,    25,    66,
-      67,    68,    69,    89,    90,    91,    92,    93,    94,    95,
-      96,    97,    98,    99,   100,   101,    52,   114,   115,    53,
-      58,    79,   106,     4,     5,     6,     7,    80,    83,   102,
-     103,   112,   109,   116,   111,   117,   127,   123,    26,   118,
-     126,    21,    22,   120,    23,   121,   128,   113,   119,     0,
-       0,     0,   106,     0,     0,     0,     0,    24,    25,     0,
-       0,   125,     0,    50,     4,     5,     6,     7,     8,     9,
-      10,    11,    12,    13,     0,    14,    15,    16,     0,    18,
-      19,    20,    21,    22,     0,    23,    59,    60,    61,    62,
-      63,     0,    64,    65,    66,    67,    68,    69,    24,    25,
-       0,    26,    85,     4,     5,     6,     7,     8,     9,    10,
-      11,    12,    13,     0,    14,    15,    16,    17,    18,    19,
-      20,    21,    22,     0,    23,    48,     8,     9,    10,    11,
-      12,     8,     9,    10,    11,    12,     0,    24,    25,     0,
-      26,     4,     5,     6,     7,     8,     9,    10,    11,    12,
-      13,     0,    14,    15,    16,     0,    18,    19,    20,    21,
-      22,     0,    23,    59,    60,    61,    62,    63,     0,     0,
-       0,     0,     0,     0,     0,    24,    25,     0,    26,    59,
-      60,    61,    62,    63,     0,    64,    65,    66,    67,    68,
-      69,    70,    71,     0,    59,    60,    61,    62,    63,    72,
-      64,    65,    66,    67,    68,    69,    70,    71,     0,    59,
-      60,    61,    62,    63,    81,    64,    65,    66,    67,    68,
-      69,    70,    71,     0,    59,    60,    61,    62,    63,   122,
-      64,    65,    66,    67,    68,    69,    70,    71,     0,     0,
-      84,    59,    60,    61,    62,    63,     0,    64,    65,    66,
-      67,    68,    69,    70,    71,     0,     0,   104,    59,    60,
-      61,    62,    63,     0,    64,    65,    66,    67,    68,    69,
-      70,    71,     0,     0,   105,    59,    60,    61,    62,    63,
-       0,    64,    65,    66,    67,    68,    69,    70,    71,     0,
-       0,   110,    59,    60,    61,    62,    63,     0,    64,    65,
-      66,    67,    68,    69,    70,    71,    59,    60,    61,    62,
-      63,     0,    64,    65,    66,    67,    68,    69,    70
+      53,   165,    50,    92,     3,    56,    57,    58,   171,    61,
+      62,    63,    64,    65,    45,    66,    67,    68,    69,    70,
+      71,    72,    73,   158,    75,    76,    79,    80,    81,   139,
+     156,    74,   166,   157,    46,   167,    86,    89,    47,   168,
+     159,   148,   157,    96,    97,    98,    99,   100,   101,   102,
+     103,   104,   105,   106,   107,   108,   126,   127,    48,     4,
+       5,     6,     7,    54,    55,   124,    89,   114,    60,     4,
+       5,     6,    87,    82,    83,   121,    51,    21,    22,   125,
+      23,    93,   146,   142,    84,   110,    51,    21,    22,   109,
+      23,   122,   123,    24,    25,    94,   117,   143,    95,   128,
+     144,    52,   114,    24,    25,    88,   136,   137,     4,     5,
+       6,     7,   129,   172,   130,   140,   157,   135,    42,     8,
+       9,    10,    11,    12,    42,    51,    21,    22,    43,    23,
+     132,   153,    44,   155,    43,   119,   133,   138,    44,   161,
+      26,   141,    24,    25,    88,   153,    49,     8,     9,    10,
+      11,    12,   153,     4,     5,     6,     7,     8,     9,    10,
+      11,    12,    13,   147,    14,    15,    16,   149,    18,    19,
+      20,    21,    22,   150,    23,    61,    62,    63,    64,    65,
+     154,    66,    67,    68,    69,    70,    71,    24,    25,   151,
+      26,    91,     4,     5,     6,     7,     8,     9,    10,    11,
+      12,    13,   162,    14,    15,    16,    17,    18,    19,    20,
+      21,    22,   160,    23,    61,    62,    63,    64,    65,    63,
+      64,    65,    68,    69,    70,    71,    24,    25,   163,    26,
+       4,     5,     6,     7,     8,     9,    10,    11,    12,    13,
+     169,    14,    15,    16,   170,    18,    19,    20,    21,    22,
+     131,    23,     4,     5,     6,     7,    61,    62,    63,    64,
+      65,     0,     0,     0,    24,    25,     0,    26,     0,    51,
+      21,    22,     0,    23,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,    24,    25,    61,    62,
+      63,    64,    65,     0,    66,    67,    68,    69,    70,    71,
+      72,    73,     0,     0,     0,    61,    62,    63,    64,    65,
+      85,    66,    67,    68,    69,    70,    71,    72,    73,     0,
+       0,     0,    61,    62,    63,    64,    65,   134,    66,    67,
+      68,    69,    70,    71,    72,    73,     0,    61,    62,    63,
+      64,    65,   111,    66,    67,    68,    69,    70,    71,    72,
+      73,     0,    61,    62,    63,    64,    65,   145,    66,    67,
+      68,    69,    70,    71,    72,    73,     0,     0,    90,    61,
+      62,    63,    64,    65,     0,    66,    67,    68,    69,    70,
+      71,    72,    73,     0,     0,   112,    61,    62,    63,    64,
+      65,     0,    66,    67,    68,    69,    70,    71,    72,    73,
+       0,     0,   113,    61,    62,    63,    64,    65,     0,    66,
+      67,    68,    69,    70,    71,    72,    73,     0,     0,   118,
+      61,    62,    63,    64,    65,     0,    66,    67,    68,    69,
+      70,    71,    72,    73,     0,     0,   120,    61,    62,    63,
+      64,    65,     0,    66,    67,    68,    69,    70,    71,    72,
+      73,    61,    62,    63,    64,    65,     0,    66,    67,    68,
+      69,    70,    71,    72
 };
 
-static const yytype_int8 yycheck[] =
+static const yytype_int16 yycheck[] =
 {
-      17,    28,    18,     3,     4,     5,     6,    23,    24,    25,
-      57,   117,     0,    28,    38,    38,    43,    25,    26,    27,
-     126,    21,    22,    38,    24,    43,    42,    43,    44,    45,
-      43,    23,    24,    25,    26,    27,    52,    37,    38,    31,
-      32,    33,    34,    59,    60,    61,    62,    63,    64,    65,
-      66,    67,    68,    69,    70,    71,    38,   104,   105,    38,
-       6,    38,    79,     3,     4,     5,     6,     6,     6,    39,
-      42,    87,    38,     6,    39,    39,   123,    13,    40,    42,
-      39,    21,    22,    43,    24,    43,     6,   103,   109,    -1,
-      -1,    -1,   109,    -1,    -1,    -1,    -1,    37,    38,    -1,
-      -1,   118,    -1,    43,     3,     4,     5,     6,     7,     8,
-       9,    10,    11,    12,    -1,    14,    15,    16,    -1,    18,
-      19,    20,    21,    22,    -1,    24,    23,    24,    25,    26,
-      27,    -1,    29,    30,    31,    32,    33,    34,    37,    38,
-      -1,    40,    41,     3,     4,     5,     6,     7,     8,     9,
-      10,    11,    12,    -1,    14,    15,    16,    17,    18,    19,
-      20,    21,    22,    -1,    24,     6,     7,     8,     9,    10,
-      11,     7,     8,     9,    10,    11,    -1,    37,    38,    -1,
-      40,     3,     4,     5,     6,     7,     8,     9,    10,    11,
-      12,    -1,    14,    15,    16,    -1,    18,    19,    20,    21,
-      22,    -1,    24,    23,    24,    25,    26,    27,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    37,    38,    -1,    40,    23,
-      24,    25,    26,    27,    -1,    29,    30,    31,    32,    33,
-      34,    35,    36,    -1,    23,    24,    25,    26,    27,    43,
-      29,    30,    31,    32,    33,    34,    35,    36,    -1,    23,
-      24,    25,    26,    27,    43,    29,    30,    31,    32,    33,
-      34,    35,    36,    -1,    23,    24,    25,    26,    27,    43,
-      29,    30,    31,    32,    33,    34,    35,    36,    -1,    -1,
-      39,    23,    24,    25,    26,    27,    -1,    29,    30,    31,
-      32,    33,    34,    35,    36,    -1,    -1,    39,    23,    24,
+      18,   163,    17,    59,     0,    23,    24,    25,   170,    23,
+      24,    25,    26,    27,    38,    29,    30,    31,    32,    33,
+      34,    35,    36,    28,    42,    43,    44,    45,    46,   129,
+      41,    45,    41,    44,    38,    44,    54,    55,    45,    41,
+      45,   141,    44,    61,    62,    63,    64,    65,    66,    67,
+      68,    69,    70,    71,    72,    73,   112,   113,    45,     3,
+       4,     5,     6,    38,    38,    28,    84,    82,     6,     3,
+       4,     5,     6,    38,     6,    93,    20,    21,    22,    42,
+      24,    28,   138,    28,    38,    44,    20,    21,    22,    39,
+      24,     3,   110,    37,    38,    42,    38,    42,    45,     6,
+      45,    45,   117,    37,    38,    39,   124,   125,     3,     4,
+       5,     6,    39,    41,    44,   130,    44,    43,    28,     7,
+       8,     9,    10,    11,    28,    20,    21,    22,    38,    24,
+      45,   149,    42,   151,    38,    39,    45,    13,    42,   157,
+      40,    39,    37,    38,    39,   163,     6,     7,     8,     9,
+      10,    11,   170,     3,     4,     5,     6,     7,     8,     9,
+      10,    11,    12,     6,    14,    15,    16,    40,    18,    19,
+      20,    21,    22,     3,    24,    23,    24,    25,    26,    27,
+      43,    29,    30,    31,    32,    33,    34,    37,    38,    28,
+      40,    41,     3,     4,     5,     6,     7,     8,     9,    10,
+      11,    12,    40,    14,    15,    16,    17,    18,    19,    20,
+      21,    22,    45,    24,    23,    24,    25,    26,    27,    25,
+      26,    27,    31,    32,    33,    34,    37,    38,    40,    40,
+       3,     4,     5,     6,     7,     8,     9,    10,    11,    12,
+      45,    14,    15,    16,    40,    18,    19,    20,    21,    22,
+     117,    24,     3,     4,     5,     6,    23,    24,    25,    26,
+      27,    -1,    -1,    -1,    37,    38,    -1,    40,    -1,    20,
+      21,    22,    -1,    24,    -1,    -1,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    -1,    -1,    -1,    37,    38,    23,    24,
       25,    26,    27,    -1,    29,    30,    31,    32,    33,    34,
-      35,    36,    -1,    -1,    39,    23,    24,    25,    26,    27,
-      -1,    29,    30,    31,    32,    33,    34,    35,    36,    -1,
-      -1,    39,    23,    24,    25,    26,    27,    -1,    29,    30,
-      31,    32,    33,    34,    35,    36,    23,    24,    25,    26,
-      27,    -1,    29,    30,    31,    32,    33,    34,    35
+      35,    36,    -1,    -1,    -1,    23,    24,    25,    26,    27,
+      45,    29,    30,    31,    32,    33,    34,    35,    36,    -1,
+      -1,    -1,    23,    24,    25,    26,    27,    45,    29,    30,
+      31,    32,    33,    34,    35,    36,    -1,    23,    24,    25,
+      26,    27,    43,    29,    30,    31,    32,    33,    34,    35,
+      36,    -1,    23,    24,    25,    26,    27,    43,    29,    30,
+      31,    32,    33,    34,    35,    36,    -1,    -1,    39,    23,
+      24,    25,    26,    27,    -1,    29,    30,    31,    32,    33,
+      34,    35,    36,    -1,    -1,    39,    23,    24,    25,    26,
+      27,    -1,    29,    30,    31,    32,    33,    34,    35,    36,
+      -1,    -1,    39,    23,    24,    25,    26,    27,    -1,    29,
+      30,    31,    32,    33,    34,    35,    36,    -1,    -1,    39,
+      23,    24,    25,    26,    27,    -1,    29,    30,    31,    32,
+      33,    34,    35,    36,    -1,    -1,    39,    23,    24,    25,
+      26,    27,    -1,    29,    30,    31,    32,    33,    34,    35,
+      36,    23,    24,    25,    26,    27,    -1,    29,    30,    31,
+      32,    33,    34,    35
 };
 
 /* YYSTOS[STATE-NUM] -- The symbol kind of the accessing symbol of
    state STATE-NUM.  */
 static const yytype_int8 yystos[] =
 {
-       0,    47,    48,     0,     3,     4,     5,     6,     7,     8,
+       0,    49,    50,     0,     3,     4,     5,     6,     7,     8,
        9,    10,    11,    12,    14,    15,    16,    17,    18,    19,
-      20,    21,    22,    24,    37,    38,    40,    49,    50,    51,
-      54,    55,    56,    57,    58,    59,    60,    61,    62,    63,
-      64,    66,    28,    38,    38,    38,    43,    43,     6,    50,
-      43,    66,    38,    38,    66,    66,    66,    65,     6,    23,
-      24,    25,    26,    27,    29,    30,    31,    32,    33,    34,
-      35,    36,    43,    66,    66,    67,    68,    66,    66,    38,
-       6,    43,    66,     6,    39,    41,    54,    28,    43,    66,
-      66,    66,    66,    66,    66,    66,    66,    66,    66,    66,
-      66,    66,    39,    42,    39,    39,    50,    52,    53,    38,
-      39,    39,    66,    66,    54,    54,     6,    39,    42,    52,
-      43,    43,    43,    13,    64,    50,    39,    54,     6,    64
+      20,    21,    22,    24,    37,    38,    40,    51,    52,    53,
+      56,    57,    60,    61,    62,    63,    64,    65,    66,    67,
+      68,    70,    28,    38,    42,    38,    38,    45,    45,     6,
+      52,    20,    45,    70,    38,    38,    70,    70,    70,    69,
+       6,    23,    24,    25,    26,    27,    29,    30,    31,    32,
+      33,    34,    35,    36,    45,    70,    70,    71,    72,    70,
+      70,    70,    38,     6,    38,    45,    70,     6,    39,    70,
+      39,    41,    56,    28,    42,    45,    70,    70,    70,    70,
+      70,    70,    70,    70,    70,    70,    70,    70,    70,    39,
+      44,    43,    39,    39,    52,    54,    55,    38,    39,    39,
+      39,    70,     3,    70,    28,    42,    56,    56,     6,    39,
+      44,    54,    45,    45,    45,    43,    70,    70,    13,    68,
+      52,    39,    28,    42,    45,    43,    56,     6,    68,    40,
+       3,    28,    58,    70,    43,    70,    41,    44,    28,    45,
+      45,    70,    40,    40,    59,    58,    41,    44,    41,    45,
+      40,    58,    41
 };
 
 /* YYR1[RULE-NUM] -- Symbol kind of the left-hand side of rule RULE-NUM.  */
 static const yytype_int8 yyr1[] =
 {
-       0,    46,    47,    48,    48,    49,    49,    50,    50,    50,
-      50,    50,    51,    51,    52,    52,    53,    53,    54,    54,
-      54,    54,    54,    54,    54,    54,    54,    54,    55,    55,
-      56,    56,    57,    58,    59,    60,    60,    61,    62,    63,
-      64,    65,    65,    66,    66,    66,    66,    66,    66,    66,
-      66,    66,    66,    66,    66,    66,    66,    66,    66,    66,
-      66,    66,    66,    66,    66,    66,    66,    67,    67,    68,
-      68
+       0,    48,    49,    50,    50,    51,    51,    52,    52,    52,
+      52,    52,    53,    53,    54,    54,    55,    55,    56,    56,
+      56,    56,    56,    56,    56,    56,    56,    56,    57,    57,
+      57,    57,    57,    57,    58,    58,    59,    59,    60,    60,
+      61,    62,    63,    64,    64,    65,    66,    67,    68,    69,
+      69,    70,    70,    70,    70,    70,    70,    70,    70,    70,
+      70,    70,    70,    70,    70,    70,    70,    70,    70,    70,
+      70,    70,    70,    70,    70,    70,    70,    70,    70,    70,
+      70,    71,    71,    72,    72
 };
 
 /* YYR2[RULE-NUM] -- Number of symbols on the right-hand side of rule RULE-NUM.  */
@@ -802,11 +845,12 @@ static const yytype_int8 yyr2[] =
        0,     2,     1,     0,     2,     1,     1,     1,     1,     1,
        1,     1,     7,     6,     0,     1,     2,     4,     1,     1,
        1,     1,     1,     1,     1,     1,     1,     1,     3,     5,
-       5,     7,     5,     2,     2,     2,     3,     5,     5,     2,
-       3,     0,     2,     3,     3,     3,     3,     3,     3,     3,
-       3,     3,     3,     3,     3,     3,     3,     2,     2,     4,
-       3,     1,     1,     1,     1,     1,     1,     0,     1,     1,
-       3
+       6,    10,     9,    13,     1,     3,     3,     5,     5,     7,
+       5,     2,     2,     2,     3,     5,     5,     2,     3,     0,
+       2,     3,     3,     3,     3,     3,     3,     3,     3,     3,
+       3,     3,     3,     3,     3,     2,     2,     4,     3,     6,
+       9,     4,     7,     1,     1,     1,     1,     1,     1,     3,
+       4,     0,     1,     1,     3
 };
 
 
@@ -1666,53 +1710,53 @@ yyreduce:
   switch (yyn)
     {
   case 5: /* item: function_decl  */
-#line 135 "parser/parser.y"
+#line 137 "compiler/parser/parser.y"
       {
           driver.getAST()->addFunction(banglascript::FunctionDeclPtr((yyvsp[0].func_node)));
       }
-#line 1674 "generated/parser.tab.cpp"
+#line 1718 "compiler/generated/parser.tab.cpp"
     break;
 
   case 6: /* item: statement  */
-#line 139 "parser/parser.y"
+#line 141 "compiler/parser/parser.y"
       {
           driver.getAST()->addStatement(banglascript::StmtPtr((yyvsp[0].stmt_node)));
       }
-#line 1682 "generated/parser.tab.cpp"
+#line 1726 "compiler/generated/parser.tab.cpp"
     break;
 
   case 7: /* type: "sonkha"  */
-#line 145 "parser/parser.y"
+#line 147 "compiler/parser/parser.y"
                           { (yyval.data_type) = banglascript::DataType::Sonkha; }
-#line 1688 "generated/parser.tab.cpp"
+#line 1732 "compiler/generated/parser.tab.cpp"
     break;
 
   case 8: /* type: "dosomik"  */
-#line 146 "parser/parser.y"
+#line 148 "compiler/parser/parser.y"
                           { (yyval.data_type) = banglascript::DataType::Dosomik; }
-#line 1694 "generated/parser.tab.cpp"
+#line 1738 "compiler/generated/parser.tab.cpp"
     break;
 
   case 9: /* type: "bakya"  */
-#line 147 "parser/parser.y"
+#line 149 "compiler/parser/parser.y"
                           { (yyval.data_type) = banglascript::DataType::Bakya; }
-#line 1700 "generated/parser.tab.cpp"
+#line 1744 "compiler/generated/parser.tab.cpp"
     break;
 
   case 10: /* type: "sotti"  */
-#line 148 "parser/parser.y"
+#line 150 "compiler/parser/parser.y"
                           { (yyval.data_type) = banglascript::DataType::Sotti; }
-#line 1706 "generated/parser.tab.cpp"
+#line 1750 "compiler/generated/parser.tab.cpp"
     break;
 
   case 11: /* type: "shunno"  */
-#line 149 "parser/parser.y"
+#line 151 "compiler/parser/parser.y"
                           { (yyval.data_type) = banglascript::DataType::Shunno; }
-#line 1712 "generated/parser.tab.cpp"
+#line 1756 "compiler/generated/parser.tab.cpp"
     break;
 
   case 12: /* function_decl: "kaj" type TOKEN_IDENTIFIER "(" param_list ")" block  */
-#line 154 "parser/parser.y"
+#line 156 "compiler/parser/parser.y"
       {
           std::string name((yyvsp[-4].str_val));
           free((yyvsp[-4].str_val));
@@ -1721,417 +1765,567 @@ yyreduce:
           delete (yyvsp[-2].param_list);
           (yyval.func_node) = fn;
       }
-#line 1725 "generated/parser.tab.cpp"
+#line 1769 "compiler/generated/parser.tab.cpp"
     break;
 
   case 13: /* function_decl: "kaj" TOKEN_IDENTIFIER "(" param_list ")" block  */
-#line 163 "parser/parser.y"
+#line 165 "compiler/parser/parser.y"
       {
           std::string name((yyvsp[-4].str_val));
           free((yyvsp[-4].str_val));
           auto body = std::unique_ptr<banglascript::BlockStmt>(static_cast<banglascript::BlockStmt*>((yyvsp[0].stmt_node)));
-          auto fn = new banglascript::FunctionDecl(banglascript::DataType::Sonkha, name, *(yyvsp[-2].param_list), std::move(body));
+          auto fn = new banglascript::FunctionDecl(banglascript::DataType::Unknown, name, *(yyvsp[-2].param_list), std::move(body));
           delete (yyvsp[-2].param_list);
           (yyval.func_node) = fn;
       }
-#line 1738 "generated/parser.tab.cpp"
+#line 1782 "compiler/generated/parser.tab.cpp"
     break;
 
   case 14: /* param_list: %empty  */
-#line 174 "parser/parser.y"
+#line 176 "compiler/parser/parser.y"
                    { (yyval.param_list) = new std::vector<banglascript::Parameter>(); }
-#line 1744 "generated/parser.tab.cpp"
+#line 1788 "compiler/generated/parser.tab.cpp"
     break;
 
   case 15: /* param_list: params  */
-#line 175 "parser/parser.y"
+#line 177 "compiler/parser/parser.y"
                    { (yyval.param_list) = (yyvsp[0].param_list); }
-#line 1750 "generated/parser.tab.cpp"
+#line 1794 "compiler/generated/parser.tab.cpp"
     break;
 
   case 16: /* params: type TOKEN_IDENTIFIER  */
-#line 180 "parser/parser.y"
+#line 182 "compiler/parser/parser.y"
       {
           auto list = new std::vector<banglascript::Parameter>();
           list->emplace_back((yyvsp[-1].data_type), std::string((yyvsp[0].str_val)));
           free((yyvsp[0].str_val));
           (yyval.param_list) = list;
       }
-#line 1761 "generated/parser.tab.cpp"
+#line 1805 "compiler/generated/parser.tab.cpp"
     break;
 
   case 17: /* params: params "," type TOKEN_IDENTIFIER  */
-#line 187 "parser/parser.y"
+#line 189 "compiler/parser/parser.y"
       {
           (yyvsp[-3].param_list)->emplace_back((yyvsp[-1].data_type), std::string((yyvsp[0].str_val)));
           free((yyvsp[0].str_val));
           (yyval.param_list) = (yyvsp[-3].param_list);
       }
-#line 1771 "generated/parser.tab.cpp"
+#line 1815 "compiler/generated/parser.tab.cpp"
     break;
 
   case 28: /* var_decl: type TOKEN_IDENTIFIER ";"  */
-#line 209 "parser/parser.y"
+#line 211 "compiler/parser/parser.y"
       {
           std::string name((yyvsp[-1].str_val));
           free((yyvsp[-1].str_val));
           (yyval.stmt_node) = new banglascript::VarDeclStmt((yyvsp[-2].data_type), name, nullptr);
       }
-#line 1781 "generated/parser.tab.cpp"
+#line 1825 "compiler/generated/parser.tab.cpp"
     break;
 
   case 29: /* var_decl: type TOKEN_IDENTIFIER "=" expression ";"  */
-#line 215 "parser/parser.y"
+#line 217 "compiler/parser/parser.y"
       {
           std::string name((yyvsp[-3].str_val));
           free((yyvsp[-3].str_val));
           (yyval.stmt_node) = new banglascript::VarDeclStmt((yyvsp[-4].data_type), name, banglascript::ExprPtr((yyvsp[-1].expr_node)));
       }
-#line 1791 "generated/parser.tab.cpp"
+#line 1835 "compiler/generated/parser.tab.cpp"
     break;
 
-  case 30: /* if_statement: "jodi" "(" expression ")" statement  */
-#line 224 "parser/parser.y"
+  case 30: /* var_decl: type TOKEN_IDENTIFIER "[" TOKEN_INT_LITERAL "]" ";"  */
+#line 223 "compiler/parser/parser.y"
+      {
+          std::string name((yyvsp[-4].str_val));
+          free((yyvsp[-4].str_val));
+          std::vector<int> dims = { static_cast<int>((yyvsp[-2].int_val)) };
+          (yyval.stmt_node) = new banglascript::ArrayDeclStmt((yyvsp[-5].data_type), name, std::move(dims));
+      }
+#line 1846 "compiler/generated/parser.tab.cpp"
+    break;
+
+  case 31: /* var_decl: type TOKEN_IDENTIFIER "[" TOKEN_INT_LITERAL "]" "=" "{" flat_init_list "}" ";"  */
+#line 230 "compiler/parser/parser.y"
+      {
+          std::string name((yyvsp[-8].str_val));
+          free((yyvsp[-8].str_val));
+          std::vector<int> dims = { static_cast<int>((yyvsp[-6].int_val)) };
+          (yyval.stmt_node) = new banglascript::ArrayDeclStmt((yyvsp[-9].data_type), name, std::move(dims), std::move(*(yyvsp[-2].expr_list)));
+          delete (yyvsp[-2].expr_list);
+      }
+#line 1858 "compiler/generated/parser.tab.cpp"
+    break;
+
+  case 32: /* var_decl: type TOKEN_IDENTIFIER "[" TOKEN_INT_LITERAL "]" "[" TOKEN_INT_LITERAL "]" ";"  */
+#line 238 "compiler/parser/parser.y"
+      {
+          std::string name((yyvsp[-7].str_val));
+          free((yyvsp[-7].str_val));
+          std::vector<int> dims = { static_cast<int>((yyvsp[-5].int_val)), static_cast<int>((yyvsp[-2].int_val)) };
+          (yyval.stmt_node) = new banglascript::ArrayDeclStmt((yyvsp[-8].data_type), name, std::move(dims));
+      }
+#line 1869 "compiler/generated/parser.tab.cpp"
+    break;
+
+  case 33: /* var_decl: type TOKEN_IDENTIFIER "[" TOKEN_INT_LITERAL "]" "[" TOKEN_INT_LITERAL "]" "=" "{" flat_init_rows "}" ";"  */
+#line 245 "compiler/parser/parser.y"
+      {
+          std::string name((yyvsp[-11].str_val));
+          free((yyvsp[-11].str_val));
+          std::vector<int> dims = { static_cast<int>((yyvsp[-9].int_val)), static_cast<int>((yyvsp[-6].int_val)) };
+          (yyval.stmt_node) = new banglascript::ArrayDeclStmt((yyvsp[-12].data_type), name, std::move(dims), std::move(*(yyvsp[-2].expr_list)));
+          delete (yyvsp[-2].expr_list);
+      }
+#line 1881 "compiler/generated/parser.tab.cpp"
+    break;
+
+  case 34: /* flat_init_list: expression  */
+#line 256 "compiler/parser/parser.y"
+      {
+          (yyval.expr_list) = new std::vector<banglascript::ExprPtr>();
+          (yyval.expr_list)->push_back(banglascript::ExprPtr((yyvsp[0].expr_node)));
+      }
+#line 1890 "compiler/generated/parser.tab.cpp"
+    break;
+
+  case 35: /* flat_init_list: flat_init_list "," expression  */
+#line 261 "compiler/parser/parser.y"
+      {
+          (yyvsp[-2].expr_list)->push_back(banglascript::ExprPtr((yyvsp[0].expr_node)));
+          (yyval.expr_list) = (yyvsp[-2].expr_list);
+      }
+#line 1899 "compiler/generated/parser.tab.cpp"
+    break;
+
+  case 36: /* flat_init_rows: "{" flat_init_list "}"  */
+#line 269 "compiler/parser/parser.y"
+      {
+          (yyval.expr_list) = (yyvsp[-1].expr_list);
+      }
+#line 1907 "compiler/generated/parser.tab.cpp"
+    break;
+
+  case 37: /* flat_init_rows: flat_init_rows "," "{" flat_init_list "}"  */
+#line 273 "compiler/parser/parser.y"
+      {
+          for (auto& e : *(yyvsp[-1].expr_list)) {
+              (yyvsp[-4].expr_list)->push_back(std::move(e));
+          }
+          delete (yyvsp[-1].expr_list);
+          (yyval.expr_list) = (yyvsp[-4].expr_list);
+      }
+#line 1919 "compiler/generated/parser.tab.cpp"
+    break;
+
+  case 38: /* if_statement: "jodi" "(" expression ")" statement  */
+#line 284 "compiler/parser/parser.y"
       {
           (yyval.stmt_node) = new banglascript::IfStmt(banglascript::ExprPtr((yyvsp[-2].expr_node)), banglascript::StmtPtr((yyvsp[0].stmt_node)), nullptr);
       }
-#line 1799 "generated/parser.tab.cpp"
+#line 1927 "compiler/generated/parser.tab.cpp"
     break;
 
-  case 31: /* if_statement: "jodi" "(" expression ")" statement "nahole" statement  */
-#line 228 "parser/parser.y"
+  case 39: /* if_statement: "jodi" "(" expression ")" statement "nahole" statement  */
+#line 288 "compiler/parser/parser.y"
       {
           (yyval.stmt_node) = new banglascript::IfStmt(banglascript::ExprPtr((yyvsp[-4].expr_node)), banglascript::StmtPtr((yyvsp[-2].stmt_node)), banglascript::StmtPtr((yyvsp[0].stmt_node)));
       }
-#line 1807 "generated/parser.tab.cpp"
+#line 1935 "compiler/generated/parser.tab.cpp"
     break;
 
-  case 32: /* while_statement: "jotokhon" "(" expression ")" statement  */
-#line 235 "parser/parser.y"
+  case 40: /* while_statement: "jotokhon" "(" expression ")" statement  */
+#line 295 "compiler/parser/parser.y"
       {
           (yyval.stmt_node) = new banglascript::WhileStmt(banglascript::ExprPtr((yyvsp[-2].expr_node)), banglascript::StmtPtr((yyvsp[0].stmt_node)));
       }
-#line 1815 "generated/parser.tab.cpp"
+#line 1943 "compiler/generated/parser.tab.cpp"
     break;
 
-  case 33: /* break_statement: "bondho" ";"  */
-#line 242 "parser/parser.y"
+  case 41: /* break_statement: "bondho" ";"  */
+#line 302 "compiler/parser/parser.y"
       {
           (yyval.stmt_node) = new banglascript::BreakStmt();
       }
-#line 1823 "generated/parser.tab.cpp"
+#line 1951 "compiler/generated/parser.tab.cpp"
     break;
 
-  case 34: /* continue_statement: "chaliyejao" ";"  */
-#line 249 "parser/parser.y"
+  case 42: /* continue_statement: "chaliyejao" ";"  */
+#line 309 "compiler/parser/parser.y"
       {
           (yyval.stmt_node) = new banglascript::ContinueStmt();
       }
-#line 1831 "generated/parser.tab.cpp"
+#line 1959 "compiler/generated/parser.tab.cpp"
     break;
 
-  case 35: /* return_statement: "ferot" ";"  */
-#line 256 "parser/parser.y"
+  case 43: /* return_statement: "ferot" ";"  */
+#line 316 "compiler/parser/parser.y"
       {
           (yyval.stmt_node) = new banglascript::ReturnStmt(nullptr);
       }
-#line 1839 "generated/parser.tab.cpp"
+#line 1967 "compiler/generated/parser.tab.cpp"
     break;
 
-  case 36: /* return_statement: "ferot" expression ";"  */
-#line 260 "parser/parser.y"
+  case 44: /* return_statement: "ferot" expression ";"  */
+#line 320 "compiler/parser/parser.y"
       {
           (yyval.stmt_node) = new banglascript::ReturnStmt(banglascript::ExprPtr((yyvsp[-1].expr_node)));
       }
-#line 1847 "generated/parser.tab.cpp"
+#line 1975 "compiler/generated/parser.tab.cpp"
     break;
 
-  case 37: /* print_statement: "dekhao" "(" expression ")" ";"  */
-#line 267 "parser/parser.y"
+  case 45: /* print_statement: "dekhao" "(" expression ")" ";"  */
+#line 327 "compiler/parser/parser.y"
       {
           (yyval.stmt_node) = new banglascript::PrintStmt(banglascript::ExprPtr((yyvsp[-2].expr_node)));
       }
-#line 1855 "generated/parser.tab.cpp"
+#line 1983 "compiler/generated/parser.tab.cpp"
     break;
 
-  case 38: /* input_statement: "nao" "(" TOKEN_IDENTIFIER ")" ";"  */
-#line 274 "parser/parser.y"
+  case 46: /* input_statement: "nao" "(" TOKEN_IDENTIFIER ")" ";"  */
+#line 334 "compiler/parser/parser.y"
       {
           std::string target((yyvsp[-2].str_val));
           free((yyvsp[-2].str_val));
           (yyval.stmt_node) = new banglascript::InputStmt(target);
       }
-#line 1865 "generated/parser.tab.cpp"
+#line 1993 "compiler/generated/parser.tab.cpp"
     break;
 
-  case 39: /* expr_statement: expression ";"  */
-#line 283 "parser/parser.y"
+  case 47: /* expr_statement: expression ";"  */
+#line 343 "compiler/parser/parser.y"
       {
           (yyval.stmt_node) = new banglascript::ExprStmt(banglascript::ExprPtr((yyvsp[-1].expr_node)));
       }
-#line 1873 "generated/parser.tab.cpp"
+#line 2001 "compiler/generated/parser.tab.cpp"
     break;
 
-  case 40: /* block: "{" statement_list "}"  */
-#line 290 "parser/parser.y"
+  case 48: /* block: "{" statement_list "}"  */
+#line 350 "compiler/parser/parser.y"
       {
           (yyval.stmt_node) = new banglascript::BlockStmt(std::move(*(yyvsp[-1].stmt_list)));
           delete (yyvsp[-1].stmt_list);
       }
-#line 1882 "generated/parser.tab.cpp"
+#line 2010 "compiler/generated/parser.tab.cpp"
     break;
 
-  case 41: /* statement_list: %empty  */
-#line 298 "parser/parser.y"
+  case 49: /* statement_list: %empty  */
+#line 358 "compiler/parser/parser.y"
       {
           (yyval.stmt_list) = new std::vector<banglascript::StmtPtr>();
       }
-#line 1890 "generated/parser.tab.cpp"
+#line 2018 "compiler/generated/parser.tab.cpp"
     break;
 
-  case 42: /* statement_list: statement_list statement  */
-#line 302 "parser/parser.y"
+  case 50: /* statement_list: statement_list statement  */
+#line 362 "compiler/parser/parser.y"
       {
           (yyvsp[-1].stmt_list)->push_back(banglascript::StmtPtr((yyvsp[0].stmt_node)));
           (yyval.stmt_list) = (yyvsp[-1].stmt_list);
       }
-#line 1899 "generated/parser.tab.cpp"
+#line 2027 "compiler/generated/parser.tab.cpp"
     break;
 
-  case 43: /* expression: TOKEN_IDENTIFIER "=" expression  */
-#line 310 "parser/parser.y"
+  case 51: /* expression: TOKEN_IDENTIFIER "=" expression  */
+#line 370 "compiler/parser/parser.y"
       {
           std::string target((yyvsp[-2].str_val));
           free((yyvsp[-2].str_val));
           (yyval.expr_node) = new banglascript::AssignExpr(target, banglascript::ExprPtr((yyvsp[0].expr_node)));
       }
-#line 1909 "generated/parser.tab.cpp"
+#line 2037 "compiler/generated/parser.tab.cpp"
     break;
 
-  case 44: /* expression: expression "+" expression  */
-#line 316 "parser/parser.y"
+  case 52: /* expression: expression "+" expression  */
+#line 376 "compiler/parser/parser.y"
       {
           (yyval.expr_node) = new banglascript::BinaryExpr(banglascript::BinaryOp::Add, banglascript::ExprPtr((yyvsp[-2].expr_node)), banglascript::ExprPtr((yyvsp[0].expr_node)));
       }
-#line 1917 "generated/parser.tab.cpp"
+#line 2045 "compiler/generated/parser.tab.cpp"
     break;
 
-  case 45: /* expression: expression "-" expression  */
-#line 320 "parser/parser.y"
+  case 53: /* expression: expression "-" expression  */
+#line 380 "compiler/parser/parser.y"
       {
           (yyval.expr_node) = new banglascript::BinaryExpr(banglascript::BinaryOp::Subtract, banglascript::ExprPtr((yyvsp[-2].expr_node)), banglascript::ExprPtr((yyvsp[0].expr_node)));
       }
-#line 1925 "generated/parser.tab.cpp"
+#line 2053 "compiler/generated/parser.tab.cpp"
     break;
 
-  case 46: /* expression: expression "*" expression  */
-#line 324 "parser/parser.y"
+  case 54: /* expression: expression "*" expression  */
+#line 384 "compiler/parser/parser.y"
       {
           (yyval.expr_node) = new banglascript::BinaryExpr(banglascript::BinaryOp::Multiply, banglascript::ExprPtr((yyvsp[-2].expr_node)), banglascript::ExprPtr((yyvsp[0].expr_node)));
       }
-#line 1933 "generated/parser.tab.cpp"
+#line 2061 "compiler/generated/parser.tab.cpp"
     break;
 
-  case 47: /* expression: expression "/" expression  */
-#line 328 "parser/parser.y"
+  case 55: /* expression: expression "/" expression  */
+#line 388 "compiler/parser/parser.y"
       {
           (yyval.expr_node) = new banglascript::BinaryExpr(banglascript::BinaryOp::Divide, banglascript::ExprPtr((yyvsp[-2].expr_node)), banglascript::ExprPtr((yyvsp[0].expr_node)));
       }
-#line 1941 "generated/parser.tab.cpp"
+#line 2069 "compiler/generated/parser.tab.cpp"
     break;
 
-  case 48: /* expression: expression "%" expression  */
-#line 332 "parser/parser.y"
+  case 56: /* expression: expression "%" expression  */
+#line 392 "compiler/parser/parser.y"
       {
           (yyval.expr_node) = new banglascript::BinaryExpr(banglascript::BinaryOp::Modulo, banglascript::ExprPtr((yyvsp[-2].expr_node)), banglascript::ExprPtr((yyvsp[0].expr_node)));
       }
-#line 1949 "generated/parser.tab.cpp"
+#line 2077 "compiler/generated/parser.tab.cpp"
     break;
 
-  case 49: /* expression: expression "==" expression  */
-#line 336 "parser/parser.y"
+  case 57: /* expression: expression "==" expression  */
+#line 396 "compiler/parser/parser.y"
       {
           (yyval.expr_node) = new banglascript::BinaryExpr(banglascript::BinaryOp::Equal, banglascript::ExprPtr((yyvsp[-2].expr_node)), banglascript::ExprPtr((yyvsp[0].expr_node)));
       }
-#line 1957 "generated/parser.tab.cpp"
+#line 2085 "compiler/generated/parser.tab.cpp"
     break;
 
-  case 50: /* expression: expression "!=" expression  */
-#line 340 "parser/parser.y"
+  case 58: /* expression: expression "!=" expression  */
+#line 400 "compiler/parser/parser.y"
       {
           (yyval.expr_node) = new banglascript::BinaryExpr(banglascript::BinaryOp::NotEqual, banglascript::ExprPtr((yyvsp[-2].expr_node)), banglascript::ExprPtr((yyvsp[0].expr_node)));
       }
-#line 1965 "generated/parser.tab.cpp"
+#line 2093 "compiler/generated/parser.tab.cpp"
     break;
 
-  case 51: /* expression: expression "<" expression  */
-#line 344 "parser/parser.y"
+  case 59: /* expression: expression "<" expression  */
+#line 404 "compiler/parser/parser.y"
       {
           (yyval.expr_node) = new banglascript::BinaryExpr(banglascript::BinaryOp::Less, banglascript::ExprPtr((yyvsp[-2].expr_node)), banglascript::ExprPtr((yyvsp[0].expr_node)));
       }
-#line 1973 "generated/parser.tab.cpp"
+#line 2101 "compiler/generated/parser.tab.cpp"
     break;
 
-  case 52: /* expression: expression "<=" expression  */
-#line 348 "parser/parser.y"
+  case 60: /* expression: expression "<=" expression  */
+#line 408 "compiler/parser/parser.y"
       {
           (yyval.expr_node) = new banglascript::BinaryExpr(banglascript::BinaryOp::LessEq, banglascript::ExprPtr((yyvsp[-2].expr_node)), banglascript::ExprPtr((yyvsp[0].expr_node)));
       }
-#line 1981 "generated/parser.tab.cpp"
+#line 2109 "compiler/generated/parser.tab.cpp"
     break;
 
-  case 53: /* expression: expression ">" expression  */
-#line 352 "parser/parser.y"
+  case 61: /* expression: expression ">" expression  */
+#line 412 "compiler/parser/parser.y"
       {
           (yyval.expr_node) = new banglascript::BinaryExpr(banglascript::BinaryOp::Greater, banglascript::ExprPtr((yyvsp[-2].expr_node)), banglascript::ExprPtr((yyvsp[0].expr_node)));
       }
-#line 1989 "generated/parser.tab.cpp"
+#line 2117 "compiler/generated/parser.tab.cpp"
     break;
 
-  case 54: /* expression: expression ">=" expression  */
-#line 356 "parser/parser.y"
+  case 62: /* expression: expression ">=" expression  */
+#line 416 "compiler/parser/parser.y"
       {
           (yyval.expr_node) = new banglascript::BinaryExpr(banglascript::BinaryOp::GreaterEq, banglascript::ExprPtr((yyvsp[-2].expr_node)), banglascript::ExprPtr((yyvsp[0].expr_node)));
       }
-#line 1997 "generated/parser.tab.cpp"
+#line 2125 "compiler/generated/parser.tab.cpp"
     break;
 
-  case 55: /* expression: expression "&&" expression  */
-#line 360 "parser/parser.y"
+  case 63: /* expression: expression "&&" expression  */
+#line 420 "compiler/parser/parser.y"
       {
           (yyval.expr_node) = new banglascript::BinaryExpr(banglascript::BinaryOp::LogicalAnd, banglascript::ExprPtr((yyvsp[-2].expr_node)), banglascript::ExprPtr((yyvsp[0].expr_node)));
       }
-#line 2005 "generated/parser.tab.cpp"
+#line 2133 "compiler/generated/parser.tab.cpp"
     break;
 
-  case 56: /* expression: expression "||" expression  */
-#line 364 "parser/parser.y"
+  case 64: /* expression: expression "||" expression  */
+#line 424 "compiler/parser/parser.y"
       {
           (yyval.expr_node) = new banglascript::BinaryExpr(banglascript::BinaryOp::LogicalOr, banglascript::ExprPtr((yyvsp[-2].expr_node)), banglascript::ExprPtr((yyvsp[0].expr_node)));
       }
-#line 2013 "generated/parser.tab.cpp"
+#line 2141 "compiler/generated/parser.tab.cpp"
     break;
 
-  case 57: /* expression: "-" expression  */
-#line 368 "parser/parser.y"
+  case 65: /* expression: "-" expression  */
+#line 428 "compiler/parser/parser.y"
       {
           (yyval.expr_node) = new banglascript::UnaryExpr(banglascript::UnaryOp::Negate, banglascript::ExprPtr((yyvsp[0].expr_node)));
       }
-#line 2021 "generated/parser.tab.cpp"
+#line 2149 "compiler/generated/parser.tab.cpp"
     break;
 
-  case 58: /* expression: "!" expression  */
-#line 372 "parser/parser.y"
+  case 66: /* expression: "!" expression  */
+#line 432 "compiler/parser/parser.y"
       {
           (yyval.expr_node) = new banglascript::UnaryExpr(banglascript::UnaryOp::LogicalNot, banglascript::ExprPtr((yyvsp[0].expr_node)));
       }
-#line 2029 "generated/parser.tab.cpp"
+#line 2157 "compiler/generated/parser.tab.cpp"
     break;
 
-  case 59: /* expression: TOKEN_IDENTIFIER "(" arg_list ")"  */
-#line 376 "parser/parser.y"
+  case 67: /* expression: TOKEN_IDENTIFIER "(" arg_list ")"  */
+#line 436 "compiler/parser/parser.y"
       {
           std::string callee((yyvsp[-3].str_val));
           free((yyvsp[-3].str_val));
           (yyval.expr_node) = new banglascript::CallExpr(callee, std::move(*(yyvsp[-1].expr_list)));
           delete (yyvsp[-1].expr_list);
       }
-#line 2040 "generated/parser.tab.cpp"
+#line 2168 "compiler/generated/parser.tab.cpp"
     break;
 
-  case 60: /* expression: "(" expression ")"  */
-#line 383 "parser/parser.y"
+  case 68: /* expression: "(" expression ")"  */
+#line 443 "compiler/parser/parser.y"
       {
           (yyval.expr_node) = (yyvsp[-1].expr_node);
       }
-#line 2048 "generated/parser.tab.cpp"
+#line 2176 "compiler/generated/parser.tab.cpp"
     break;
 
-  case 61: /* expression: TOKEN_IDENTIFIER  */
-#line 387 "parser/parser.y"
+  case 69: /* expression: TOKEN_IDENTIFIER "[" expression "]" "=" expression  */
+#line 447 "compiler/parser/parser.y"
+      {
+          std::string name((yyvsp[-5].str_val));
+          free((yyvsp[-5].str_val));
+          std::vector<banglascript::ExprPtr> idx;
+          idx.push_back(banglascript::ExprPtr((yyvsp[-3].expr_node)));
+          (yyval.expr_node) = new banglascript::ArrayAssignExpr(name, std::move(idx), banglascript::ExprPtr((yyvsp[0].expr_node)));
+      }
+#line 2188 "compiler/generated/parser.tab.cpp"
+    break;
+
+  case 70: /* expression: TOKEN_IDENTIFIER "[" expression "]" "[" expression "]" "=" expression  */
+#line 455 "compiler/parser/parser.y"
+      {
+          std::string name((yyvsp[-8].str_val));
+          free((yyvsp[-8].str_val));
+          std::vector<banglascript::ExprPtr> idx;
+          idx.push_back(banglascript::ExprPtr((yyvsp[-6].expr_node)));
+          idx.push_back(banglascript::ExprPtr((yyvsp[-3].expr_node)));
+          (yyval.expr_node) = new banglascript::ArrayAssignExpr(name, std::move(idx), banglascript::ExprPtr((yyvsp[0].expr_node)));
+      }
+#line 2201 "compiler/generated/parser.tab.cpp"
+    break;
+
+  case 71: /* expression: TOKEN_IDENTIFIER "[" expression "]"  */
+#line 464 "compiler/parser/parser.y"
+      {
+          std::string name((yyvsp[-3].str_val));
+          free((yyvsp[-3].str_val));
+          std::vector<banglascript::ExprPtr> idx;
+          idx.push_back(banglascript::ExprPtr((yyvsp[-1].expr_node)));
+          (yyval.expr_node) = new banglascript::ArrayAccessExpr(name, std::move(idx));
+      }
+#line 2213 "compiler/generated/parser.tab.cpp"
+    break;
+
+  case 72: /* expression: TOKEN_IDENTIFIER "[" expression "]" "[" expression "]"  */
+#line 472 "compiler/parser/parser.y"
+      {
+          std::string name((yyvsp[-6].str_val));
+          free((yyvsp[-6].str_val));
+          std::vector<banglascript::ExprPtr> idx;
+          idx.push_back(banglascript::ExprPtr((yyvsp[-4].expr_node)));
+          idx.push_back(banglascript::ExprPtr((yyvsp[-1].expr_node)));
+          (yyval.expr_node) = new banglascript::ArrayAccessExpr(name, std::move(idx));
+      }
+#line 2226 "compiler/generated/parser.tab.cpp"
+    break;
+
+  case 73: /* expression: TOKEN_IDENTIFIER  */
+#line 481 "compiler/parser/parser.y"
       {
           std::string name((yyvsp[0].str_val));
           free((yyvsp[0].str_val));
           (yyval.expr_node) = new banglascript::VariableExpr(name);
       }
-#line 2058 "generated/parser.tab.cpp"
+#line 2236 "compiler/generated/parser.tab.cpp"
     break;
 
-  case 62: /* expression: TOKEN_INT_LITERAL  */
-#line 393 "parser/parser.y"
+  case 74: /* expression: TOKEN_INT_LITERAL  */
+#line 487 "compiler/parser/parser.y"
       {
           (yyval.expr_node) = new banglascript::LiteralExpr((yyvsp[0].int_val), banglascript::DataType::Sonkha);
       }
-#line 2066 "generated/parser.tab.cpp"
+#line 2244 "compiler/generated/parser.tab.cpp"
     break;
 
-  case 63: /* expression: TOKEN_FLOAT_LITERAL  */
-#line 397 "parser/parser.y"
+  case 75: /* expression: TOKEN_FLOAT_LITERAL  */
+#line 491 "compiler/parser/parser.y"
       {
           (yyval.expr_node) = new banglascript::LiteralExpr((yyvsp[0].float_val), banglascript::DataType::Dosomik);
       }
-#line 2074 "generated/parser.tab.cpp"
+#line 2252 "compiler/generated/parser.tab.cpp"
     break;
 
-  case 64: /* expression: TOKEN_STRING_LITERAL  */
-#line 401 "parser/parser.y"
+  case 76: /* expression: TOKEN_STRING_LITERAL  */
+#line 495 "compiler/parser/parser.y"
       {
           std::string str((yyvsp[0].str_val));
           free((yyvsp[0].str_val));
           (yyval.expr_node) = new banglascript::LiteralExpr(str, banglascript::DataType::Bakya);
       }
-#line 2084 "generated/parser.tab.cpp"
+#line 2262 "compiler/generated/parser.tab.cpp"
     break;
 
-  case 65: /* expression: "true"  */
-#line 407 "parser/parser.y"
+  case 77: /* expression: "true"  */
+#line 501 "compiler/parser/parser.y"
       {
           (yyval.expr_node) = new banglascript::LiteralExpr(true, banglascript::DataType::Sotti);
       }
-#line 2092 "generated/parser.tab.cpp"
+#line 2270 "compiler/generated/parser.tab.cpp"
     break;
 
-  case 66: /* expression: "false"  */
-#line 411 "parser/parser.y"
+  case 78: /* expression: "false"  */
+#line 505 "compiler/parser/parser.y"
       {
           (yyval.expr_node) = new banglascript::LiteralExpr(false, banglascript::DataType::Sotti);
       }
-#line 2100 "generated/parser.tab.cpp"
+#line 2278 "compiler/generated/parser.tab.cpp"
     break;
 
-  case 67: /* arg_list: %empty  */
-#line 417 "parser/parser.y"
+  case 79: /* expression: "nao" "(" ")"  */
+#line 509 "compiler/parser/parser.y"
+      {
+          (yyval.expr_node) = new banglascript::InputExpr();
+      }
+#line 2286 "compiler/generated/parser.tab.cpp"
+    break;
+
+  case 80: /* expression: "nao" "(" expression ")"  */
+#line 513 "compiler/parser/parser.y"
+      {
+          (yyval.expr_node) = new banglascript::InputExpr(banglascript::ExprPtr((yyvsp[-1].expr_node)));
+      }
+#line 2294 "compiler/generated/parser.tab.cpp"
+    break;
+
+  case 81: /* arg_list: %empty  */
+#line 519 "compiler/parser/parser.y"
                   { (yyval.expr_list) = new std::vector<banglascript::ExprPtr>(); }
-#line 2106 "generated/parser.tab.cpp"
+#line 2300 "compiler/generated/parser.tab.cpp"
     break;
 
-  case 68: /* arg_list: args  */
-#line 418 "parser/parser.y"
+  case 82: /* arg_list: args  */
+#line 520 "compiler/parser/parser.y"
                   { (yyval.expr_list) = (yyvsp[0].expr_list); }
-#line 2112 "generated/parser.tab.cpp"
+#line 2306 "compiler/generated/parser.tab.cpp"
     break;
 
-  case 69: /* args: expression  */
-#line 423 "parser/parser.y"
+  case 83: /* args: expression  */
+#line 525 "compiler/parser/parser.y"
       {
           auto list = new std::vector<banglascript::ExprPtr>();
           list->push_back(banglascript::ExprPtr((yyvsp[0].expr_node)));
           (yyval.expr_list) = list;
       }
-#line 2122 "generated/parser.tab.cpp"
+#line 2316 "compiler/generated/parser.tab.cpp"
     break;
 
-  case 70: /* args: args "," expression  */
-#line 429 "parser/parser.y"
+  case 84: /* args: args "," expression  */
+#line 531 "compiler/parser/parser.y"
       {
           (yyvsp[-2].expr_list)->push_back(banglascript::ExprPtr((yyvsp[0].expr_node)));
           (yyval.expr_list) = (yyvsp[-2].expr_list);
       }
-#line 2131 "generated/parser.tab.cpp"
+#line 2325 "compiler/generated/parser.tab.cpp"
     break;
 
 
-#line 2135 "generated/parser.tab.cpp"
+#line 2329 "compiler/generated/parser.tab.cpp"
 
       default: break;
     }
@@ -2360,7 +2554,7 @@ yyreturnlab:
   return yyresult;
 }
 
-#line 435 "parser/parser.y"
+#line 537 "compiler/parser/parser.y"
 
 
 void yyerror(YYLTYPE* loc, banglascript::Driver& driver, void* yyscanner, const char* msg) {

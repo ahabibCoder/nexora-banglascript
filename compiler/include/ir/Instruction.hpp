@@ -31,6 +31,11 @@ enum class Opcode {
     // Data movement
     Assign,
 
+    // Arrays
+    ArrayAlloc,
+    ArrayLoad,
+    ArrayStore,
+
     // Control Flow
     Label,
     Jump,
@@ -70,6 +75,9 @@ inline std::string opcodeToString(Opcode op) {
         case Opcode::And:         return "AND";
         case Opcode::Or:          return "OR";
         case Opcode::Assign:      return "ASSIGN";
+        case Opcode::ArrayAlloc:  return "ARRAY_ALLOC";
+        case Opcode::ArrayLoad:   return "ARRAY_LOAD";
+        case Opcode::ArrayStore:  return "ARRAY_STORE";
         case Opcode::Label:       return "LABEL";
         case Opcode::Jump:        return "JUMP";
         case Opcode::JumpIfTrue:  return "JUMP_IF_TRUE";

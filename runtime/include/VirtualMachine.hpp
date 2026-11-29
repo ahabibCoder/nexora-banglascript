@@ -14,6 +14,7 @@ struct CallFrame {
     size_t returnPC{0};
     std::string returnTarget;
     std::unordered_map<std::string, RuntimeValue> locals;
+    std::unordered_map<std::string, std::vector<RuntimeValue>> localArrays;
 };
 
 class VirtualMachine {
@@ -42,6 +43,7 @@ private:
     size_t maxRecursionDepth_{10000};  // Recursion limit
 
     std::unordered_map<std::string, RuntimeValue> globals_;
+    std::unordered_map<std::string, std::vector<RuntimeValue>> globalArrays_;
     std::stack<CallFrame> callStack_;
     std::vector<RuntimeValue> paramQueue_;
     std::unordered_map<std::string, size_t> labelIndices_;

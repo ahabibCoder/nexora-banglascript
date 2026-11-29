@@ -89,6 +89,7 @@ void VirtualMachine::assignValue(const std::string& varName, const RuntimeValue&
 
 int VirtualMachine::execute(const TACProgram& program) {
     globals_.clear();
+    globalArrays_.clear();
     while (!callStack_.empty()) callStack_.pop();
     paramQueue_.clear();
     labelIndices_.clear();
@@ -389,6 +390,62 @@ int VirtualMachine::execute(const TACProgram& program) {
                         }
                         assignValue(inst.result, val);
                     }
+                    pc++;
+                    break;
+                }
+
+                case Opcode::ArrayAlloc: {
+                    int size = static_cast<int>(resolveValue(inst.arg1).asInt());
+                    RuntimeValue defVal = parseLiteral(inst.arg2);
+                    if (!callStack_.empty()) {
+                        callStack_.top().localArrays[inst.result] = std::vector<RuntimeValue>(size, defVal);
+                    } else {
+                        globalArrays_[inst.result] = std::vector<RuntimeValue>(size, defVal);
+                    }
+                    pc++;
+                    break;
+                }
+
+                case Opcode::ArrayLoad: {
+                    std::vector<RuntimeValue>* arr = nullptr;
+                    if (!callStack_.empty()) {
+                        auto it = callStack_.top().localArrays.find(inst.arg1);
+                        if (it != callStack_.top().localArrays.end()) arr = &it->second;
+                    }
+                    if (!arr) {
+                        auto it = globalArrays_.find(inst.arg1);
+                        if (it != globalArrays_.end()) arr = &it->second;
+                    }
+                    if (!arr) {
+                        throw std::runtime_error("Runtime Error: Array '" + inst.arg1 + "' not found");
+                    }
+                    int idx = static_cast<int>(resolveValue(inst.arg2).asInt());
+                    if (idx < 0 || idx >= static_cast<int>(arr->size())) {
+                        throw std::runtime_error("Runtime Error: Array index " + std::to_string(idx) + " out of bounds for '" + inst.arg1 + "'");
+                    }
+                    assignValue(inst.result, (*arr)[idx]);
+                    pc++;
+                    break;
+                }
+
+                case Opcode::ArrayStore: {
+                    std::vector<RuntimeValue>* arr = nullptr;
+                    if (!callStack_.empty()) {
+                        auto it = callStack_.top().localArrays.find(inst.result);
+                        if (it != callStack_.top().localArrays.end()) arr = &it->second;
+                    }
+                    if (!arr) {
+                        auto it = globalArrays_.find(inst.result);
+                        if (it != globalArrays_.end()) arr = &it->second;
+                    }
+                    if (!arr) {
+                        throw std::runtime_error("Runtime Error: Array '" + inst.result + "' not found");
+                    }
+                    int idx = static_cast<int>(resolveValue(inst.arg1).asInt());
+                    if (idx < 0 || idx >= static_cast<int>(arr->size())) {
+                        throw std::runtime_error("Runtime Error: Array index " + std::to_string(idx) + " out of bounds for '" + inst.result + "'");
+                    }
+                    (*arr)[idx] = resolveValue(inst.arg2);
                     pc++;
                     break;
                 }

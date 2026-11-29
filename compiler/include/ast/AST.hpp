@@ -13,6 +13,7 @@ enum class ASTNodeType {
     Program,
     // Declarations
     VarDecl,
+    ArrayDecl,
     FunctionDecl,
     // Statements
     BlockStmt,
@@ -31,6 +32,8 @@ enum class ASTNodeType {
     UnaryExpr,
     CallExpr,
     AssignExpr,
+    ArrayAccessExpr,
+    ArrayAssignExpr,
     InputExpr
 };
 

@@ -254,4 +254,62 @@ void TACGenerator::visit(InputExpr& node) {
     lastResult_ = temp;
 }
 
+std::string TACGenerator::computeFlatIndex(const std::string& name, const std::vector<ExprPtr>& indices) {
+    if (indices.size() == 1) {
+        indices[0]->accept(*this);
+        return lastResult_;
+    }
+    int cols = 1;
+    auto it = arrayDimensions_.find(name);
+    if (it != arrayDimensions_.end() && it->second.size() >= 2) {
+        cols = it->second[1];
+    }
+    indices[0]->accept(*this);
+    std::string rowRes = lastResult_;
+    indices[1]->accept(*this);
+    std::string colRes = lastResult_;
+
+    std::string mulTemp = newTemp();
+    emit(Opcode::Mul, rowRes, std::to_string(cols), mulTemp, DataType::Sonkha);
+    std::string sumTemp = newTemp();
+    emit(Opcode::Add, mulTemp, colRes, sumTemp, DataType::Sonkha);
+    return sumTemp;
+}
+
+void TACGenerator::visit(ArrayDeclStmt& node) {
+    arrayDimensions_[node.getName()] = node.getDimensions();
+    int totalSize = 1;
+    for (int d : node.getDimensions()) {
+        totalSize *= d;
+    }
+
+    std::string defaultVal = "0";
+    if (node.getElementType() == DataType::Sotti) defaultVal = "false";
+    else if (node.getElementType() == DataType::Dosomik) defaultVal = "0.0";
+    else if (node.getElementType() == DataType::Bakya) defaultVal = "\"\"";
+
+    emit(Opcode::ArrayAlloc, std::to_string(totalSize), defaultVal, node.getName(), node.getElementType());
+
+    const auto& inits = node.getInitializers();
+    for (size_t i = 0; i < inits.size(); ++i) {
+        inits[i]->accept(*this);
+        emit(Opcode::ArrayStore, std::to_string(i), lastResult_, node.getName(), node.getElementType());
+    }
+}
+
+void TACGenerator::visit(ArrayAccessExpr& node) {
+    std::string idx = computeFlatIndex(node.getName(), node.getIndices());
+    std::string temp = newTemp();
+    emit(Opcode::ArrayLoad, node.getName(), idx, temp, node.getInferredType());
+    lastResult_ = temp;
+}
+
+void TACGenerator::visit(ArrayAssignExpr& node) {
+    std::string idx = computeFlatIndex(node.getName(), node.getIndices());
+    node.getValue()->accept(*this);
+    std::string valRes = lastResult_;
+    emit(Opcode::ArrayStore, idx, valRes, node.getName(), node.getInferredType());
+    lastResult_ = valRes;
+}
+
 } // namespace banglascript

@@ -35,8 +35,8 @@
    especially those whose name start with YY_ or yy_.  They are
    private implementation details that can be changed or removed.  */
 
-#ifndef YY_YY_GENERATED_PARSER_TAB_HPP_INCLUDED
-# define YY_YY_GENERATED_PARSER_TAB_HPP_INCLUDED
+#ifndef YY_YY_COMPILER_GENERATED_PARSER_TAB_HPP_INCLUDED
+# define YY_YY_COMPILER_GENERATED_PARSER_TAB_HPP_INCLUDED
 /* Debug traces.  */
 #ifndef YYDEBUG
 # define YYDEBUG 0
@@ -45,7 +45,7 @@
 extern int yydebug;
 #endif
 /* "%code requires" blocks.  */
-#line 8 "parser/parser.y"
+#line 8 "compiler/parser/parser.y"
 
 #include "ast/AST.hpp"
 #include "ast/Expressions.hpp"
@@ -56,7 +56,7 @@ namespace banglascript {
     class Driver;
 }
 
-#line 60 "generated/parser.tab.hpp"
+#line 60 "compiler/generated/parser.tab.hpp"
 
 /* Token kinds.  */
 #ifndef YYTOKENTYPE
@@ -106,10 +106,12 @@ namespace banglascript {
     TOKEN_RPAREN = 294,            /* ")"  */
     TOKEN_LBRACE = 295,            /* "{"  */
     TOKEN_RBRACE = 296,            /* "}"  */
-    TOKEN_COMMA = 297,             /* ","  */
-    TOKEN_SEMICOLON = 298,         /* ";"  */
-    LOWER_THAN_ELSE = 299,         /* LOWER_THAN_ELSE  */
-    UMINUS = 300                   /* UMINUS  */
+    TOKEN_LBRACKET = 297,          /* "["  */
+    TOKEN_RBRACKET = 298,          /* "]"  */
+    TOKEN_COMMA = 299,             /* ","  */
+    TOKEN_SEMICOLON = 300,         /* ";"  */
+    LOWER_THAN_ELSE = 301,         /* LOWER_THAN_ELSE  */
+    UMINUS = 302                   /* UMINUS  */
   };
   typedef enum yytokentype yytoken_kind_t;
 #endif
@@ -118,7 +120,7 @@ namespace banglascript {
 #if ! defined YYSTYPE && ! defined YYSTYPE_IS_DECLARED
 union YYSTYPE
 {
-#line 27 "parser/parser.y"
+#line 27 "compiler/parser/parser.y"
 
     int64_t int_val;
     double float_val;
@@ -134,7 +136,7 @@ union YYSTYPE
     std::vector<banglascript::ExprPtr>* expr_list;
     std::vector<banglascript::Parameter>* param_list;
 
-#line 138 "generated/parser.tab.hpp"
+#line 140 "compiler/generated/parser.tab.hpp"
 
 };
 typedef union YYSTYPE YYSTYPE;
@@ -162,11 +164,11 @@ struct YYLTYPE
 int yyparse (banglascript::Driver& driver, void* yyscanner);
 
 /* "%code provides" blocks.  */
-#line 43 "parser/parser.y"
+#line 43 "compiler/parser/parser.y"
 
     int yylex(YYSTYPE* yylval_param, YYLTYPE* yyloc_param, void* yyscanner);
     void yyerror(YYLTYPE* yyloc_param, banglascript::Driver& driver, void* yyscanner, const char* msg);
 
-#line 171 "generated/parser.tab.hpp"
+#line 173 "compiler/generated/parser.tab.hpp"
 
-#endif /* !YY_YY_GENERATED_PARSER_TAB_HPP_INCLUDED  */
+#endif /* !YY_YY_COMPILER_GENERATED_PARSER_TAB_HPP_INCLUDED  */

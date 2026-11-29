@@ -136,6 +136,8 @@ STRING      \"([^\"\\\n]|\\.)*\"
 ")"         { return TOKEN_RPAREN; }
 "{"         { return TOKEN_LBRACE; }
 "}"         { return TOKEN_RBRACE; }
+"["         { return TOKEN_LBRACKET; }
+"]"         { return TOKEN_RBRACKET; }
 ","         { return TOKEN_COMMA; }
 ";"         { return TOKEN_SEMICOLON; }
 

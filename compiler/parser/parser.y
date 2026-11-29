@@ -93,6 +93,8 @@ namespace banglascript {
 %token TOKEN_RPAREN        ")"
 %token TOKEN_LBRACE        "{"
 %token TOKEN_RBRACE        "}"
+%token TOKEN_LBRACKET      "["
+%token TOKEN_RBRACKET      "]"
 %token TOKEN_COMMA         ","
 %token TOKEN_SEMICOLON     ";"
 
@@ -111,7 +113,7 @@ namespace banglascript {
 /* Nonterminal types */
 %type <data_type>  type
 %type <param_list> param_list params
-%type <expr_list>  arg_list args
+%type <expr_list>  arg_list args flat_init_list flat_init_rows
 %type <stmt_list>  statement_list
 %type <func_node>  function_decl
 %type <stmt_node>  statement var_decl if_statement while_statement break_statement continue_statement return_statement print_statement input_statement expr_statement block
@@ -216,6 +218,64 @@ var_decl
           std::string name($2);
           free($2);
           $$ = new banglascript::VarDeclStmt($1, name, banglascript::ExprPtr($4));
+      }
+    | type TOKEN_IDENTIFIER TOKEN_LBRACKET TOKEN_INT_LITERAL TOKEN_RBRACKET TOKEN_SEMICOLON
+      {
+          std::string name($2);
+          free($2);
+          std::vector<int> dims = { static_cast<int>($4) };
+          $$ = new banglascript::ArrayDeclStmt($1, name, std::move(dims));
+      }
+    | type TOKEN_IDENTIFIER TOKEN_LBRACKET TOKEN_INT_LITERAL TOKEN_RBRACKET TOKEN_ASSIGN TOKEN_LBRACE flat_init_list TOKEN_RBRACE TOKEN_SEMICOLON
+      {
+          std::string name($2);
+          free($2);
+          std::vector<int> dims = { static_cast<int>($4) };
+          $$ = new banglascript::ArrayDeclStmt($1, name, std::move(dims), std::move(*$8));
+          delete $8;
+      }
+    | type TOKEN_IDENTIFIER TOKEN_LBRACKET TOKEN_INT_LITERAL TOKEN_RBRACKET TOKEN_LBRACKET TOKEN_INT_LITERAL TOKEN_RBRACKET TOKEN_SEMICOLON
+      {
+          std::string name($2);
+          free($2);
+          std::vector<int> dims = { static_cast<int>($4), static_cast<int>($7) };
+          $$ = new banglascript::ArrayDeclStmt($1, name, std::move(dims));
+      }
+    | type TOKEN_IDENTIFIER TOKEN_LBRACKET TOKEN_INT_LITERAL TOKEN_RBRACKET TOKEN_LBRACKET TOKEN_INT_LITERAL TOKEN_RBRACKET TOKEN_ASSIGN TOKEN_LBRACE flat_init_rows TOKEN_RBRACE TOKEN_SEMICOLON
+      {
+          std::string name($2);
+          free($2);
+          std::vector<int> dims = { static_cast<int>($4), static_cast<int>($7) };
+          $$ = new banglascript::ArrayDeclStmt($1, name, std::move(dims), std::move(*$11));
+          delete $11;
+      }
+    ;
+
+flat_init_list
+    : expression
+      {
+          $$ = new std::vector<banglascript::ExprPtr>();
+          $$->push_back(banglascript::ExprPtr($1));
+      }
+    | flat_init_list TOKEN_COMMA expression
+      {
+          $1->push_back(banglascript::ExprPtr($3));
+          $$ = $1;
+      }
+    ;
+
+flat_init_rows
+    : TOKEN_LBRACE flat_init_list TOKEN_RBRACE
+      {
+          $$ = $2;
+      }
+    | flat_init_rows TOKEN_COMMA TOKEN_LBRACE flat_init_list TOKEN_RBRACE
+      {
+          for (auto& e : *$4) {
+              $1->push_back(std::move(e));
+          }
+          delete $4;
+          $$ = $1;
       }
     ;
 
@@ -382,6 +442,40 @@ expression
     | TOKEN_LPAREN expression TOKEN_RPAREN
       {
           $$ = $2;
+      }
+    | TOKEN_IDENTIFIER TOKEN_LBRACKET expression TOKEN_RBRACKET TOKEN_ASSIGN expression
+      {
+          std::string name($1);
+          free($1);
+          std::vector<banglascript::ExprPtr> idx;
+          idx.push_back(banglascript::ExprPtr($3));
+          $$ = new banglascript::ArrayAssignExpr(name, std::move(idx), banglascript::ExprPtr($6));
+      }
+    | TOKEN_IDENTIFIER TOKEN_LBRACKET expression TOKEN_RBRACKET TOKEN_LBRACKET expression TOKEN_RBRACKET TOKEN_ASSIGN expression
+      {
+          std::string name($1);
+          free($1);
+          std::vector<banglascript::ExprPtr> idx;
+          idx.push_back(banglascript::ExprPtr($3));
+          idx.push_back(banglascript::ExprPtr($6));
+          $$ = new banglascript::ArrayAssignExpr(name, std::move(idx), banglascript::ExprPtr($9));
+      }
+    | TOKEN_IDENTIFIER TOKEN_LBRACKET expression TOKEN_RBRACKET
+      {
+          std::string name($1);
+          free($1);
+          std::vector<banglascript::ExprPtr> idx;
+          idx.push_back(banglascript::ExprPtr($3));
+          $$ = new banglascript::ArrayAccessExpr(name, std::move(idx));
+      }
+    | TOKEN_IDENTIFIER TOKEN_LBRACKET expression TOKEN_RBRACKET TOKEN_LBRACKET expression TOKEN_RBRACKET
+      {
+          std::string name($1);
+          free($1);
+          std::vector<banglascript::ExprPtr> idx;
+          idx.push_back(banglascript::ExprPtr($3));
+          idx.push_back(banglascript::ExprPtr($6));
+          $$ = new banglascript::ArrayAccessExpr(name, std::move(idx));
       }
     | TOKEN_IDENTIFIER
       {

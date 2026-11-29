@@ -16,6 +16,7 @@ public:
     void visit(Program& node) override;
     void visit(FunctionDecl& node) override;
     void visit(VarDeclStmt& node) override;
+    void visit(ArrayDeclStmt& node) override;
     void visit(BlockStmt& node) override;
     void visit(ExprStmt& node) override;
     void visit(IfStmt& node) override;
@@ -31,6 +32,8 @@ public:
     void visit(UnaryExpr& node) override;
     void visit(CallExpr& node) override;
     void visit(AssignExpr& node) override;
+    void visit(ArrayAccessExpr& node) override;
+    void visit(ArrayAssignExpr& node) override;
     void visit(InputExpr& node) override;
 
 private:

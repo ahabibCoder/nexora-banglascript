@@ -1,139 +1,61 @@
 
-kaj factorial(sonkha n) {
-    jodi (n <= 1) {
-        ferot 1;
-    }
+sonkha graph[6][6] = {
+    {0,1,1,0,0,0},
+    {1,0,0,1,1,0},
+    {1,0,0,0,0,1},
+    {0,1,0,0,0,0},
+    {0,1,0,0,0,1},
+    {0,0,1,0,1,0}
+};
 
-    ferot n * factorial(n - 1);
-}
-kaj gcd(sonkha a, sonkha b) {
-    jotokhon (b != 0) {
-        sonkha temp = b;
-        b = a % b;
-        a = temp;
-    }
+sotti visited[6];
 
-    ferot a;
-}
+kaj DFS(sonkha node) {
+    visited[node] = true;
+    dekhao(node);
 
+    sonkha i = 0;
 
-kaj lcm(sonkha a, sonkha b) {
-    ferot (a * b) / gcd(a, b);
-}
-
-
-kaj isPrime(sonkha n) {
-    jodi (n < 2) {
-        ferot false;
-    }
-
-    sonkha i = 2;
-
-    jotokhon (i * i <= n) {
-        jodi (n % i == 0) {
-            ferot false;
+    jotokhon (i < 6) {
+        jodi (graph[node][i] == 1 && visited[i] == false) {
+            DFS(i);
         }
-
-        i = i + 1;
-    }
-
-    ferot true;
-}
-
-
-kaj isPerfect(sonkha n) {
-    sonkha sum = 0;
-    sonkha i = 1;
-
-    jotokhon (i < n) {
-        jodi (n % i == 0) {
-            sum = sum + i;
-        }
-
-        i = i + 1;
-    }
-
-    ferot sum == n;
-}
-
-
-kaj fibonacci(sonkha n) {
-    jodi (n <= 1) {
-        ferot n;
-    }
-
-    ferot fibonacci(n - 1) + fibonacci(n - 2);
-}
-
-
-kaj analyzeRange(sonkha start, sonkha finish) {
-    sonkha primeCount = 0;
-    sonkha perfectCount = 0;
-    sonkha total = 0;
-
-    sonkha number = start;
-
-    jotokhon (number <= finish) {
-
-        total = total + number;
-
-        jodi (isPrime(number)) {
-            primeCount = primeCount + 1;
-            dekhao(number);
-        }
-
-        jodi (isPerfect(number)) {
-            perfectCount = perfectCount + 1;
-        }
-
-        number = number + 1;
-    }
-
-    dekhao("Prime Count:");
-    dekhao(primeCount);
-
-    dekhao("Perfect Number Count:");
-    dekhao(perfectCount);
-
-    dekhao("Range Sum:");
-    dekhao(total);
-}
-
-
-kaj multiplicationTable(sonkha limit) {
-    sonkha i = 1;
-
-    jotokhon (i <= limit) {
-        sonkha j = 1;
-
-        jotokhon (j <= limit) {
-            dekhao(i * j);
-            j = j + 1;
-        }
-
         i = i + 1;
     }
 }
-dekhao("===== NUMBER THEORY ENGINE =====");
 
-dekhao("Factorial of 6:");
-dekhao(factorial(6));
+kaj BFS(sonkha start) {
+    sonkha queue[100];
+    sonkha front = 0;
+    sonkha rear = 0;
 
-dekhao("GCD of 84 and 30:");
-dekhao(gcd(84, 30));
+    sotti seen[6];
 
-dekhao("LCM of 84 and 30:");
-dekhao(lcm(84, 30));
+    queue[rear] = start;
+    rear = rear + 1;
+    seen[start] = true;
 
-dekhao("Fibonacci of 10:");
-dekhao(fibonacci(10));
+    jotokhon (front < rear) {
+        sonkha node = queue[front];
+        front = front + 1;
 
-dekhao("===== RANGE ANALYSIS =====");
+        dekhao(node);
 
-analyzeRange(1, 30);
+        sonkha i = 0;
 
-dekhao("===== MULTIPLICATION TABLE =====");
+        jotokhon (i < 6) {
+            jodi (graph[node][i] == 1 && seen[i] == false) {
+                queue[rear] = i;
+                rear = rear + 1;
+                seen[i] = true;
+            }
+            i = i + 1;
+        }
+    }
+}
 
-multiplicationTable(5);
+dekhao("DFS Traversal:");
+DFS(0);
 
-dekhao("===== ANALYSIS COMPLETE =====");
+dekhao("BFS Traversal:");
+BFS(0);

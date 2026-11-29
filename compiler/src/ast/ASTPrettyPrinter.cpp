@@ -257,4 +257,31 @@ void ASTPrettyPrinter::visit(InputExpr& node) {
     }
 }
 
+void ASTPrettyPrinter::visit(ArrayDeclStmt& node) {
+    out_ << "ArrayDecl (" << dataTypeToString(node.getElementType()) << "): " << node.getName();
+    for (int d : node.getDimensions()) {
+        out_ << "[" << d << "]";
+    }
+    out_ << "\n";
+}
+
+void ASTPrettyPrinter::visit(ArrayAccessExpr& node) {
+    out_ << "ArrayAccessExpr: " << node.getName() << " (" << node.getIndices().size() << " dims)\n";
+    for (size_t i = 0; i < node.getIndices().size(); ++i) {
+        bool isLast = (i == node.getIndices().size() - 1);
+        printIndent(isLast);
+        pushIndent(isLast);
+        node.getIndices()[i]->accept(*this);
+        popIndent();
+    }
+}
+
+void ASTPrettyPrinter::visit(ArrayAssignExpr& node) {
+    out_ << "ArrayAssignExpr: " << node.getName() << " =\n";
+    printIndent(true);
+    pushIndent(true);
+    node.getValue()->accept(*this);
+    popIndent();
+}
+
 } // namespace banglascript

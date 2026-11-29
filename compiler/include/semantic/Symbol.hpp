@@ -32,6 +32,10 @@ struct Symbol {
     std::vector<DataType> parameterTypes;
     DataType returnType{DataType::Shunno};
 
+    // For array symbols:
+    std::vector<int> arrayDimensions;
+    bool isArray() const { return !arrayDimensions.empty(); }
+
     Symbol() = default;
     Symbol(std::string n, DataType t, SymbolCategory cat, uint32_t scope, SourcePosition pos)
         : name(std::move(n)), type(t), category(cat), scopeLevel(scope), declaredPosition(std::move(pos)) {}

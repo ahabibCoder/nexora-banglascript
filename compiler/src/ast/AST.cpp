@@ -12,11 +12,14 @@ void BinaryExpr::accept(ASTVisitor& visitor) { visitor.visit(*this); }
 void UnaryExpr::accept(ASTVisitor& visitor) { visitor.visit(*this); }
 void CallExpr::accept(ASTVisitor& visitor) { visitor.visit(*this); }
 void AssignExpr::accept(ASTVisitor& visitor) { visitor.visit(*this); }
+void ArrayAccessExpr::accept(ASTVisitor& visitor) { visitor.visit(*this); }
+void ArrayAssignExpr::accept(ASTVisitor& visitor) { visitor.visit(*this); }
 void InputExpr::accept(ASTVisitor& visitor) { visitor.visit(*this); }
 
 void ExprStmt::accept(ASTVisitor& visitor) { visitor.visit(*this); }
 void BlockStmt::accept(ASTVisitor& visitor) { visitor.visit(*this); }
 void VarDeclStmt::accept(ASTVisitor& visitor) { visitor.visit(*this); }
+void ArrayDeclStmt::accept(ASTVisitor& visitor) { visitor.visit(*this); }
 void IfStmt::accept(ASTVisitor& visitor) { visitor.visit(*this); }
 void WhileStmt::accept(ASTVisitor& visitor) { visitor.visit(*this); }
 void BreakStmt::accept(ASTVisitor& visitor) { visitor.visit(*this); }

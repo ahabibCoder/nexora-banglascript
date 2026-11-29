@@ -164,6 +164,40 @@ private:
     ExprPtr value_;
 };
 
+class ArrayAccessExpr : public ExpressionNode {
+public:
+    ArrayAccessExpr(std::string name, std::vector<ExprPtr> indices, SourceSpan span = SourceSpan())
+        : ExpressionNode(ASTNodeType::ArrayAccessExpr, std::move(span)),
+          name_(std::move(name)), indices_(std::move(indices)) {}
+
+    const std::string& getName() const { return name_; }
+    const std::vector<ExprPtr>& getIndices() const { return indices_; }
+
+    void accept(ASTVisitor& visitor) override;
+
+private:
+    std::string name_;
+    std::vector<ExprPtr> indices_;
+};
+
+class ArrayAssignExpr : public ExpressionNode {
+public:
+    ArrayAssignExpr(std::string name, std::vector<ExprPtr> indices, ExprPtr value, SourceSpan span = SourceSpan())
+        : ExpressionNode(ASTNodeType::ArrayAssignExpr, std::move(span)),
+          name_(std::move(name)), indices_(std::move(indices)), value_(std::move(value)) {}
+
+    const std::string& getName() const { return name_; }
+    const std::vector<ExprPtr>& getIndices() const { return indices_; }
+    ExpressionNode* getValue() const { return value_.get(); }
+
+    void accept(ASTVisitor& visitor) override;
+
+private:
+    std::string name_;
+    std::vector<ExprPtr> indices_;
+    ExprPtr value_;
+};
+
 class InputExpr : public ExpressionNode {
 public:
     explicit InputExpr(ExprPtr prompt = nullptr, SourceSpan span = SourceSpan())

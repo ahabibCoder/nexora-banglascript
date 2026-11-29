@@ -59,6 +59,29 @@ private:
     ExprPtr initializer_;
 };
 
+class ArrayDeclStmt : public StatementNode {
+public:
+    ArrayDeclStmt(DataType elemType, std::string name, std::vector<int> dimensions,
+                  std::vector<ExprPtr> initializers = {}, SourceSpan span = SourceSpan())
+        : StatementNode(ASTNodeType::ArrayDecl, std::move(span)),
+          elemType_(elemType), name_(std::move(name)),
+          dimensions_(std::move(dimensions)), initializers_(std::move(initializers)) {}
+
+    DataType getElementType() const { return elemType_; }
+    const std::string& getName() const { return name_; }
+    const std::vector<int>& getDimensions() const { return dimensions_; }
+    const std::vector<ExprPtr>& getInitializers() const { return initializers_; }
+    bool hasInitializers() const { return !initializers_.empty(); }
+
+    void accept(ASTVisitor& visitor) override;
+
+private:
+    DataType elemType_;
+    std::string name_;
+    std::vector<int> dimensions_;
+    std::vector<ExprPtr> initializers_;
+};
+
 class IfStmt : public StatementNode {
 public:
     IfStmt(ExprPtr condition, StmtPtr thenBranch, StmtPtr elseBranch = nullptr, SourceSpan span = SourceSpan())

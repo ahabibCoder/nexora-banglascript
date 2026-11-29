@@ -132,14 +132,23 @@ void TypeChecker::visit(Program& node) {
         symbolTable_.insert(fnSym);
     }
 
+    // Pass 2.5: Check and register global variable/array declarations before function bodies
+    for (const auto& stmt : node.getStatements()) {
+        if (stmt->getNodeType() == ASTNodeType::VarDecl || stmt->getNodeType() == ASTNodeType::ArrayDecl) {
+            stmt->accept(*this);
+        }
+    }
+
     // Pass 3: Check function bodies
     for (const auto& fn : node.getFunctions()) {
         fn->accept(*this);
     }
 
-    // Pass 4: Check global top-level statements
+    // Pass 4: Check remaining global top-level statements
     for (const auto& stmt : node.getStatements()) {
-        stmt->accept(*this);
+        if (stmt->getNodeType() != ASTNodeType::VarDecl && stmt->getNodeType() != ASTNodeType::ArrayDecl) {
+            stmt->accept(*this);
+        }
     }
 }
 
@@ -474,6 +483,100 @@ void TypeChecker::visit(InputExpr& node) {
         node.getPrompt()->accept(*this);
     }
     node.setInferredType(DataType::Sonkha);
+}
+
+void TypeChecker::visit(ArrayDeclStmt& node) {
+    auto existing = symbolTable_.lookupCurrentScope(node.getName());
+    if (existing.has_value()) {
+        diagnostics_.error(node.getSpan(), "Array '" + node.getName() + "' is already declared in this scope");
+        return;
+    }
+
+    int totalSize = 1;
+    for (int d : node.getDimensions()) {
+        if (d <= 0) {
+            diagnostics_.error(node.getSpan(), "Array dimension must be positive for '" + node.getName() + "'");
+            return;
+        }
+        totalSize *= d;
+    }
+
+    if (node.hasInitializers()) {
+        if (static_cast<int>(node.getInitializers().size()) > totalSize) {
+            diagnostics_.error(node.getSpan(), "Too many initializers for array '" + node.getName() + "'");
+        }
+        for (const auto& initExpr : node.getInitializers()) {
+            initExpr->accept(*this);
+            if (!typesCompatible(node.getElementType(), initExpr->getInferredType())) {
+                diagnostics_.error(initExpr->getSpan(),
+                    "Array initializer element type '" + dataTypeToString(initExpr->getInferredType()) +
+                    "' is incompatible with array type '" + dataTypeToString(node.getElementType()) + "'");
+            }
+        }
+    }
+
+    Symbol sym(node.getName(), node.getElementType(), SymbolCategory::Variable,
+               symbolTable_.getCurrentLevel(), node.getSpan().start);
+    sym.arrayDimensions = node.getDimensions();
+    symbolTable_.insert(sym);
+}
+
+void TypeChecker::visit(ArrayAccessExpr& node) {
+    auto sym = symbolTable_.lookup(node.getName());
+    if (!sym.has_value()) {
+        diagnostics_.error(node.getSpan(), "Undeclared array '" + node.getName() + "'");
+        node.setInferredType(DataType::Unknown);
+        return;
+    }
+    if (!sym->isArray()) {
+        diagnostics_.error(node.getSpan(), "'" + node.getName() + "' is not an array");
+        node.setInferredType(DataType::Unknown);
+        return;
+    }
+    if (node.getIndices().size() != sym->arrayDimensions.size()) {
+        diagnostics_.error(node.getSpan(),
+            "Array '" + node.getName() + "' expects " + std::to_string(sym->arrayDimensions.size()) +
+            " index(es), got " + std::to_string(node.getIndices().size()));
+    }
+    for (const auto& idx : node.getIndices()) {
+        idx->accept(*this);
+        if (!isNumericType(idx->getInferredType())) {
+            diagnostics_.error(idx->getSpan(), "Array index must be numeric ('sonkha')");
+        }
+    }
+    node.setInferredType(sym->type);
+}
+
+void TypeChecker::visit(ArrayAssignExpr& node) {
+    auto sym = symbolTable_.lookup(node.getName());
+    if (!sym.has_value()) {
+        diagnostics_.error(node.getSpan(), "Undeclared array '" + node.getName() + "'");
+        node.setInferredType(DataType::Unknown);
+        return;
+    }
+    if (!sym->isArray()) {
+        diagnostics_.error(node.getSpan(), "'" + node.getName() + "' is not an array");
+        node.setInferredType(DataType::Unknown);
+        return;
+    }
+    if (node.getIndices().size() != sym->arrayDimensions.size()) {
+        diagnostics_.error(node.getSpan(),
+            "Array '" + node.getName() + "' expects " + std::to_string(sym->arrayDimensions.size()) +
+            " index(es), got " + std::to_string(node.getIndices().size()));
+    }
+    for (const auto& idx : node.getIndices()) {
+        idx->accept(*this);
+        if (!isNumericType(idx->getInferredType())) {
+            diagnostics_.error(idx->getSpan(), "Array index must be numeric ('sonkha')");
+        }
+    }
+    node.getValue()->accept(*this);
+    if (!typesCompatible(sym->type, node.getValue()->getInferredType())) {
+        diagnostics_.error(node.getSpan(),
+            "Cannot assign value of type '" + dataTypeToString(node.getValue()->getInferredType()) +
+            "' to array '" + node.getName() + "' of type '" + dataTypeToString(sym->type) + "'");
+    }
+    node.setInferredType(sym->type);
 }
 
 } // namespace banglascript
