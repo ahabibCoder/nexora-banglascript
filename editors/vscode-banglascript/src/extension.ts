@@ -26,17 +26,29 @@ export function activate(context: vscode.ExtensionContext) {
         vscode.commands.registerCommand('banglascript.tac', () => showTAC(context))
     );
 
-    // Update status bar item on editor switch
+    // Update status bar item and diagnostics on editor switch
     context.subscriptions.push(
         vscode.window.onDidChangeActiveTextEditor(editor => {
             updateStatusBarItem(editor);
+            if (editor && (editor.document.languageId === 'banglascript' || editor.document.fileName.endsWith('.bs'))) {
+                runDiagnostics(editor.document);
+            }
+        })
+    );
+
+    // Validate on file open
+    context.subscriptions.push(
+        vscode.workspace.onDidOpenTextDocument(document => {
+            if (document.languageId === 'banglascript' || document.fileName.endsWith('.bs')) {
+                runDiagnostics(document);
+            }
         })
     );
 
     // Validate on file save
     context.subscriptions.push(
         vscode.workspace.onDidSaveTextDocument(document => {
-            if (document.languageId === 'banglascript') {
+            if (document.languageId === 'banglascript' || document.fileName.endsWith('.bs')) {
                 runDiagnostics(document);
             }
         })
@@ -45,7 +57,7 @@ export function activate(context: vscode.ExtensionContext) {
     // Initial check for active editor
     if (vscode.window.activeTextEditor) {
         updateStatusBarItem(vscode.window.activeTextEditor);
-        if (vscode.window.activeTextEditor.document.languageId === 'banglascript') {
+        if (vscode.window.activeTextEditor.document.languageId === 'banglascript' || vscode.window.activeTextEditor.document.fileName.endsWith('.bs')) {
             runDiagnostics(vscode.window.activeTextEditor.document);
         }
     }
