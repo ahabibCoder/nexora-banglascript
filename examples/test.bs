@@ -1,0 +1,141 @@
+
+kaj factorial(sonkha n) {
+    jodi (n <= 1) {
+        ferot 1;
+    }
+
+    ferot n * factorial(n - 1);
+}
+
+
+kaj gcd(sonkha a, sonkha b) {
+    jotokhon (b != 0) {
+        sonkha temp = b;
+        b = a % b;
+        a = temp;
+    }
+
+    ferot a;
+}
+
+
+kaj lcm(sonkha a, sonkha b) {
+    ferot (a * b) / gcd(a, b);
+}
+
+
+kaj isPrime(sonkha n) {
+    jodi (n < 2) {
+        ferot false;
+    }
+
+    sonkha i = 2;
+
+    jotokhon (i * i <= n) {
+        jodi (n % i == 0) {
+            ferot false;
+        }
+
+        i = i + 1;
+    }
+
+    ferot true;
+}
+
+
+kaj isPerfect(sonkha n) {
+    sonkha sum = 0;
+    sonkha i = 1;
+
+    jotokhon (i < n) {
+        jodi (n % i == 0) {
+            sum = sum + i;
+        }
+
+        i = i + 1;
+    }
+
+    ferot sum == n;
+}
+
+
+kaj fibonacci(sonkha n) {
+    jodi (n <= 1) {
+        ferot n;
+    }
+
+    ferot fibonacci(n - 1) + fibonacci(n - 2);
+}
+
+
+kaj analyzeRange(sonkha start, sonkha finish) {
+    sonkha primeCount = 0;
+    sonkha perfectCount = 0;
+    sonkha total = 0;
+
+    sonkha number = start;
+
+    jotokhon (number <= finish) {
+
+        total = total + number;
+
+        jodi (isPrime(number)) {
+            primeCount = primeCount + 1;
+            dekhao(number);
+        }
+
+        jodi (isPerfect(number)) {
+            perfectCount = perfectCount + 1;
+        }
+
+        number = number + 1;
+    }
+
+    dekhao("Prime Count:");
+    dekhao(primeCount);
+
+    dekhao("Perfect Number Count:");
+    dekhao(perfectCount);
+
+    dekhao("Range Sum:");
+    dekhao(total);
+}
+
+
+kaj multiplicationTable(sonkha limit) {
+    sonkha i = 1;
+
+    jotokhon (i <= limit) {
+        sonkha j = 1;
+
+        jotokhon (j <= limit) {
+            dekhao(i * j);
+            j = j + 1;
+        }
+
+        i = i + 1;
+    }
+}
+dekhao("===== NUMBER THEORY ENGINE =====");
+
+dekhao("Factorial of 6:");
+dekhao(factorial(6));
+
+dekhao("GCD of 84 and 30:");
+dekhao(gcd(84, 30));
+
+dekhao("LCM of 84 and 30:");
+dekhao(lcm(84, 30));
+
+dekhao("Fibonacci of 10:");
+dekhao(fibonacci(10));
+
+dekhao("===== RANGE ANALYSIS =====");
+
+analyzeRange(1, 30);
+
+dekhao("===== MULTIPLICATION TABLE =====");
+
+multiplicationTable(5);
+
+dekhao("===== ANALYSIS COMPLETE =====");

@@ -16,6 +16,9 @@ bool TypeChecker::typesCompatible(DataType expected, DataType actual) {
     if (expected == actual) return true;
     // Allow integer promotion to float
     if (expected == DataType::Dosomik && actual == DataType::Sonkha) return true;
+    // Allow boolean <-> integer conversion (C/Python style truthiness)
+    if ((expected == DataType::Sotti && actual == DataType::Sonkha) ||
+        (expected == DataType::Sonkha && actual == DataType::Sotti)) return true;
     return false;
 }
 
@@ -211,10 +214,11 @@ void TypeChecker::visit(ExprStmt& node) {
 
 void TypeChecker::visit(IfStmt& node) {
     node.getCondition()->accept(*this);
-    if (node.getCondition()->getInferredType() != DataType::Sotti) {
+    DataType condType = node.getCondition()->getInferredType();
+    if (condType != DataType::Sotti && condType != DataType::Sonkha && condType != DataType::Dosomik) {
         diagnostics_.error(node.getCondition()->getSpan(),
-            "Condition in 'jodi' statement must evaluate to 'sotti' (boolean), got '" +
-            dataTypeToString(node.getCondition()->getInferredType()) + "'");
+            "Condition in 'jodi' statement must evaluate to 'sotti' or numeric, got '" +
+            dataTypeToString(condType) + "'");
     }
 
     if (node.getThenBranch()) {
@@ -228,10 +232,11 @@ void TypeChecker::visit(IfStmt& node) {
 
 void TypeChecker::visit(WhileStmt& node) {
     node.getCondition()->accept(*this);
-    if (node.getCondition()->getInferredType() != DataType::Sotti) {
+    DataType condType = node.getCondition()->getInferredType();
+    if (condType != DataType::Sotti && condType != DataType::Sonkha && condType != DataType::Dosomik) {
         diagnostics_.error(node.getCondition()->getSpan(),
-            "Condition in 'jotokhon' loop must evaluate to 'sotti' (boolean), got '" +
-            dataTypeToString(node.getCondition()->getInferredType()) + "'");
+            "Condition in 'jotokhon' loop must evaluate to 'sotti' or numeric, got '" +
+            dataTypeToString(condType) + "'");
     }
 
     loopDepth_++;
@@ -371,15 +376,18 @@ void TypeChecker::visit(BinaryExpr& node) {
             break;
 
         case BinaryOp::LogicalAnd:
-        case BinaryOp::LogicalOr:
-            if (lType != DataType::Sotti || rType != DataType::Sotti) {
+        case BinaryOp::LogicalOr: {
+            bool lValid = (lType == DataType::Sotti || isNumericType(lType));
+            bool rValid = (rType == DataType::Sotti || isNumericType(rType));
+            if (!lValid || !rValid) {
                 diagnostics_.error(node.getSpan(),
                     "Logical operator '" + binaryOpToString(node.getOp()) +
-                    "' requires boolean ('sotti') operands, got '" +
+                    "' requires boolean or numeric operands, got '" +
                     dataTypeToString(lType) + "' and '" + dataTypeToString(rType) + "'");
             }
             node.setInferredType(DataType::Sotti);
             break;
+        }
     }
 }
 
@@ -396,9 +404,9 @@ void TypeChecker::visit(UnaryExpr& node) {
             node.setInferredType(opType);
         }
     } else if (node.getOp() == UnaryOp::LogicalNot) {
-        if (opType != DataType::Sotti) {
+        if (opType != DataType::Sotti && !isNumericType(opType)) {
             diagnostics_.error(node.getSpan(),
-                "Logical NOT '!' requires boolean ('sotti') operand, got '" + dataTypeToString(opType) + "'");
+                "Logical NOT '!' requires boolean or numeric operand, got '" + dataTypeToString(opType) + "'");
             node.setInferredType(DataType::Unknown);
         } else {
             node.setInferredType(DataType::Sotti);

@@ -5,11 +5,12 @@ A lightweight, modern, responsive IDE for writing, testing, and debugging Bangla
 """
 
 import os
+import re
 import sys
 import subprocess
 import tempfile
 import tkinter as tk
-from tkinter import ttk, messagebox, filedialog
+from tkinter import ttk, messagebox, filedialog, simpledialog
 
 # Sample Templates
 TEMPLATES = {
@@ -254,6 +255,7 @@ class NexoraIDE:
         self.console_text = tk.Text(self.console_tab, font=("Consolas", 10),
                                     bg="#181818", fg="#00ff66", insertbackground="#ffffff",
                                     bd=0, padx=8, pady=8)
+        self.console_text.tag_configure("error", foreground="#ff5555")
         self.console_text.pack(fill=tk.BOTH, expand=True)
 
         # Tab 2: AST Tree
@@ -291,7 +293,7 @@ class NexoraIDE:
 
         import re
         types = r'\b(sonkha|dosomik|bakya|sotti|shunno|সংখ্যা|দশমিক|বাক্য|সত্যি|শূন্য)\b'
-        keywords = r'\b(jodi|nahole|jotokhon|bondho|chaliyejao|kaj|ferot|যদি|নাহলে|যতক্ষণ|বন্ধ|চালিয়েযাও|ফেরত)\b'
+        keywords = r'\b(jodi|nahole|jotokhon|bondho|chaliyejao|kaj|ferot|যদি|নাহলে|যতক্ষণ|বন্ধ|চালিয়েযাও|কাজ|ফেরত)\b'
         builtins = r'\b(dekhao|nao|দেখাও|নাও)\b'
         booleans = r'\b(true|false|সত্য|মিথ্যা)\b'
         strings = r'\"([^\"\\\n]|\\.)*\"'
@@ -351,7 +353,26 @@ class NexoraIDE:
             f.write(code)
         return path
 
+    def strip_ansi(self, text):
+        return re.sub(r'\x1b\[[0-9;]*[a-zA-Z]', '', text or '')
+
     def run_code(self):
+        code = self.editor.get("1.0", tk.END)
+        stdin_data = None
+        input_calls = re.findall(r'\b(nao|নাও)\s*\(', code)
+        if input_calls:
+            inputs = []
+            for idx, _ in enumerate(input_calls, start=1):
+                val = simpledialog.askstring(
+                    "BanglaScript Input (nao)",
+                    f"Enter value for input #{idx}:",
+                    parent=self.root
+                )
+                if val is None:
+                    val = ""
+                inputs.append(val)
+            stdin_data = "\n".join(inputs) + "\n"
+
         temp_file = self.save_temp_source()
         self.notebook.select(self.console_tab)
         self.console_text.delete("1.0", tk.END)
@@ -359,22 +380,30 @@ class NexoraIDE:
 
         try:
             cmd = [self.executable, "run", temp_file]
-            result = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace")
-            
-            output = result.stdout
-            errors = result.stderr
+            result = subprocess.run(
+                cmd,
+                input=stdin_data,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+                encoding="utf-8",
+                errors="replace"
+            )
+
+            output = self.strip_ansi(result.stdout)
+            errors = self.strip_ansi(result.stderr)
 
             if output:
                 self.console_text.insert(tk.END, output)
             if errors:
-                self.console_text.insert(tk.END, "\n" + errors)
+                self.console_text.insert(tk.END, ("\n" if output else "") + errors, "error")
 
             if result.returncode == 0:
                 self.status_bar.config(text="Program Finished (Exit Code: 0)", bg="#107c41")
             else:
                 self.status_bar.config(text=f"Program Failed with errors (Exit Code: {result.returncode})", bg="#a80000")
         except Exception as e:
-            self.console_text.insert(tk.END, f"\nExecution Error: {str(e)}\n")
+            self.console_text.insert(tk.END, f"\nExecution Error: {str(e)}\n", "error")
             self.status_bar.config(text="Execution error", bg="#a80000")
         finally:
             try: os.remove(temp_file)
@@ -389,9 +418,13 @@ class NexoraIDE:
         try:
             cmd = [self.executable, "check", temp_file]
             result = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace")
-            
-            output = result.stdout + result.stderr
-            self.console_text.insert(tk.END, output)
+
+            output = self.strip_ansi(result.stdout)
+            errors = self.strip_ansi(result.stderr)
+            if output:
+                self.console_text.insert(tk.END, output)
+            if errors:
+                self.console_text.insert(tk.END, errors, "error")
 
             if result.returncode == 0:
                 self.status_bar.config(text="Syntax & Types Validated Successfully (0 Errors)", bg="#107c41")
@@ -409,7 +442,7 @@ class NexoraIDE:
         try:
             cmd = [self.executable, "ast", temp_file]
             result = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace")
-            self.ast_text.insert(tk.END, result.stdout or result.stderr)
+            self.ast_text.insert(tk.END, self.strip_ansi(result.stdout or result.stderr))
             self.status_bar.config(text="Abstract Syntax Tree (AST) Generated", bg="#107c41")
         finally:
             try: os.remove(temp_file)
@@ -423,7 +456,7 @@ class NexoraIDE:
         try:
             cmd = [self.executable, "tac", temp_file, "--opt"]
             result = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace")
-            self.tac_text.insert(tk.END, result.stdout or result.stderr)
+            self.tac_text.insert(tk.END, self.strip_ansi(result.stdout or result.stderr))
             self.status_bar.config(text="Three-Address Code (TAC) Generated", bg="#107c41")
         finally:
             try: os.remove(temp_file)
