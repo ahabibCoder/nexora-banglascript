@@ -59,24 +59,26 @@ Write-Host "========================================================`n" -Foregro
 
 & $bsExe --version
 
-# Automatically install VS Code extension if VS Code is available
+# Automatically install VS Code & Antigravity IDE extensions
 $vsixPath = Join-Path $projectRoot "editors\vscode-banglascript\banglascript-language-support-1.0.0.vsix"
-$codeCmd = $null
-if (Get-Command "code" -ErrorAction SilentlyContinue) {
-    $codeCmd = "code"
-} elseif (Test-Path "$env:LOCALAPPDATA\Programs\Microsoft VS Code\bin\code.cmd") {
-    $codeCmd = "$env:LOCALAPPDATA\Programs\Microsoft VS Code\bin\code.cmd"
-} elseif (Test-Path "C:\Program Files\Microsoft VS Code\bin\code.cmd") {
-    $codeCmd = "C:\Program Files\Microsoft VS Code\bin\code.cmd"
-}
 
-if ($codeCmd -and (Test-Path $vsixPath)) {
-    Write-Host "`n[INFO] Detected VS Code. Installing BanglaScript extension..." -ForegroundColor Cyan
-    try {
-        & $codeCmd --install-extension $vsixPath --force
-        Write-Host "[SUCCESS] VS Code extension installed successfully!" -ForegroundColor Green
-    } catch {
-        Write-Host "[NOTE] To install VS Code extension manually, run: code --install-extension `"$vsixPath`"" -ForegroundColor Yellow
+$ideCommands = @()
+if (Get-Command "code" -ErrorAction SilentlyContinue) { $ideCommands += "code" }
+elseif (Test-Path "$env:LOCALAPPDATA\Programs\Microsoft VS Code\bin\code.cmd") { $ideCommands += "$env:LOCALAPPDATA\Programs\Microsoft VS Code\bin\code.cmd" }
+elseif (Test-Path "C:\Program Files\Microsoft VS Code\bin\code.cmd") { $ideCommands += "C:\Program Files\Microsoft VS Code\bin\code.cmd" }
+
+$antigravityIdeCmd = "$env:LOCALAPPDATA\Programs\Antigravity IDE\bin\antigravity-ide.cmd"
+if (Test-Path $antigravityIdeCmd) { $ideCommands += $antigravityIdeCmd }
+
+if (Test-Path $vsixPath) {
+    foreach ($cmd in $ideCommands) {
+        Write-Host "`n[INFO] Installing BanglaScript extension using $cmd..." -ForegroundColor Cyan
+        try {
+            & $cmd --install-extension $vsixPath --force
+            Write-Host "[SUCCESS] Extension installed successfully via $cmd!" -ForegroundColor Green
+        } catch {
+            Write-Host "[NOTE] Manual install: & `"$cmd`" --install-extension `"$vsixPath`"" -ForegroundColor Yellow
+        }
     }
 }
 
