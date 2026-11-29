@@ -26,8 +26,6 @@ kaj sonkha fibonacci(sonkha n) {
 
     ferot fibonacci(n - 1) + fibonacci(n - 2);
 }
-
-
 kaj sonkha countPrimes(sonkha limit) {
     sonkha count = 0;
     sonkha number = 2;

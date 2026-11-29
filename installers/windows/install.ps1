@@ -59,15 +59,24 @@ Write-Host "========================================================`n" -Foregro
 
 & $bsExe --version
 
-# Automatically install VS Code extension if VS Code CLI is available
+# Automatically install VS Code extension if VS Code is available
 $vsixPath = Join-Path $projectRoot "editors\vscode-banglascript\banglascript-language-support-1.0.0.vsix"
-if ((Get-Command "code" -ErrorAction SilentlyContinue) -and (Test-Path $vsixPath)) {
+$codeCmd = $null
+if (Get-Command "code" -ErrorAction SilentlyContinue) {
+    $codeCmd = "code"
+} elseif (Test-Path "$env:LOCALAPPDATA\Programs\Microsoft VS Code\bin\code.cmd") {
+    $codeCmd = "$env:LOCALAPPDATA\Programs\Microsoft VS Code\bin\code.cmd"
+} elseif (Test-Path "C:\Program Files\Microsoft VS Code\bin\code.cmd") {
+    $codeCmd = "C:\Program Files\Microsoft VS Code\bin\code.cmd"
+}
+
+if ($codeCmd -and (Test-Path $vsixPath)) {
     Write-Host "`n[INFO] Detected VS Code. Installing BanglaScript extension..." -ForegroundColor Cyan
     try {
-        & code --install-extension $vsixPath --force
+        & $codeCmd --install-extension $vsixPath --force
         Write-Host "[SUCCESS] VS Code extension installed successfully!" -ForegroundColor Green
     } catch {
-        Write-Host "[NOTE] To install VS Code extension manually, run: code --install-extension $vsixPath" -ForegroundColor Yellow
+        Write-Host "[NOTE] To install VS Code extension manually, run: code --install-extension `"$vsixPath`"" -ForegroundColor Yellow
     }
 }
 

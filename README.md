@@ -133,17 +133,24 @@ bs> .exit
 BanglaScript is designed to work in any code editor or IDE of your choice:
 
 ### 1. Visual Studio Code / Cursor / Windsurf
-A full-featured extension is pre-packaged in `editors/vscode-banglascript/`.
+A full-featured extension is pre-packaged in [`editors/vscode-banglascript/`](editors/vscode-banglascript/).
 
-**CLI Install:**
+> 📥 **Direct Download:** [Download `banglascript-language-support-1.0.0.vsix`](https://github.com/ahabibCoder/nexora-banglascript/raw/main/editors/vscode-banglascript/banglascript-language-support-1.0.0.vsix)
+
+#### 🔹 Method A: Drag & Drop (Easiest)
+1. Download or locate `banglascript-language-support-1.0.0.vsix`.
+2. Open VS Code and open the Extensions panel (`Ctrl+Shift+X` or `Cmd+Shift+X`).
+3. Simply **drag and drop** the `.vsix` file into the Extensions panel. That's it!
+
+#### 🔹 Method B: Command Line (Fastest)
 ```bash
 code --install-extension editors/vscode-banglascript/banglascript-language-support-1.0.0.vsix
 ```
 
-**Manual Install in VS Code:**
-1. Open Extensions (`Ctrl+Shift+X`).
-2. Click the `...` menu at top right and choose **Install from VSIX...**
-3. Select `editors/vscode-banglascript/banglascript-language-support-1.0.0.vsix`.
+#### 🔹 Method C: Install from VSIX Menu
+1. In VS Code, open Extensions (`Ctrl+Shift+X`).
+2. Click the `...` menu (top right of Extensions sidebar) and choose **Install from VSIX...**
+3. Browse and select `editors/vscode-banglascript/banglascript-language-support-1.0.0.vsix`.
 
 **Features:**
 - **Syntax Highlighting:** TextMate grammar for types, keywords, and Bengali script.

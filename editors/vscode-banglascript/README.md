@@ -20,12 +20,17 @@ Official Visual Studio Code extension for the **BanglaScript** programming langu
 
 ## Installation
 
-### Option 1: Command Line (Fastest)
+### Option 1: Drag & Drop (Easiest)
+1. Download or locate `banglascript-language-support-1.0.0.vsix`.
+2. Open VS Code and press `Ctrl+Shift+X` (or `Cmd+Shift+X` on macOS) to open the Extensions view.
+3. Simply **drag and drop** the `.vsix` file into the Extensions sidebar. Installation completes immediately!
+
+### Option 2: Command Line (Fastest via Terminal)
 ```bash
 code --install-extension banglascript-language-support-1.0.0.vsix
 ```
 
-### Option 2: Within VS Code UI
+### Option 3: Within VS Code UI
 1. Open Visual Studio Code.
 2. Press `Ctrl+Shift+X` (or `Cmd+Shift+X` on macOS) to open the Extensions tab.
 3. Click the `...` menu (top right of Extensions view) and select **Install from VSIX...**
