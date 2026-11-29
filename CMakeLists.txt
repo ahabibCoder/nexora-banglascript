@@ -11,7 +11,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # Global compiler flags & optimization
 if(MSVC)
     add_compile_options(/W4 /utf-8 /EHsc)
-    add_definitions(-D_CRT_SECURE_NO_WARNINGS)
+    add_definitions(-D_CRT_SECURE_NO_WARNINGS -DNOMINMAX)
 else()
     add_compile_options(-Wall -Wextra -Wpedantic)
     if(WIN32)

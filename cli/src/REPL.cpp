@@ -84,7 +84,7 @@ void REPL::start() {
 
         for (char c : line) {
             if (c == '{') braceDepth++;
-            else if (c == '}') braceDepth = std::max(0, braceDepth - 1);
+            else if (c == '}') braceDepth = (braceDepth > 0) ? (braceDepth - 1) : 0;
         }
 
         accumulatedCode += line + "\n";
