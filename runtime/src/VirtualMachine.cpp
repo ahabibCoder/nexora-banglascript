@@ -373,7 +373,21 @@ int VirtualMachine::execute(const TACProgram& program) {
                 case Opcode::Input: {
                     std::string line;
                     if (std::getline(in_, line)) {
-                        assignValue(inst.result, parseLiteral(line));
+                        while (!line.empty() && (line.back() == '\r' || line.back() == ' ' || line.back() == '\t')) {
+                            line.pop_back();
+                        }
+                        size_t first = line.find_first_not_of(" \t");
+                        if (first != std::string::npos) {
+                            line = line.substr(first);
+                        } else {
+                            line.clear();
+                        }
+
+                        RuntimeValue val = parseLiteral(line);
+                        if (val.isNull() && !line.empty()) {
+                            val = RuntimeValue(line);
+                        }
+                        assignValue(inst.result, val);
                     }
                     pc++;
                     break;
