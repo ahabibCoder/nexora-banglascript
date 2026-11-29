@@ -61,6 +61,7 @@ static char* unescape_string(const char* text, int len) {
 %option bison-locations
 %option noyywrap
 %option yylineno
+%option nounistd
 
 /* Whitespace & Newlines */
 WS          [ \t\r]+

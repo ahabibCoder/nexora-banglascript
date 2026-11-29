@@ -862,11 +862,12 @@ static char* unescape_string(const char* text, int len) {
     return result;
 }
 #line 864 "compiler/generated/lex.yy.cpp"
+#define YY_NO_UNISTD_H 1
 /* Whitespace & Newlines */
 /* Digits & Numbers */
 /* Bengali & ASCII Identifiers */
 /* Strings */
-#line 869 "compiler/generated/lex.yy.cpp"
+#line 870 "compiler/generated/lex.yy.cpp"
 
 #define INITIAL 0
 
@@ -1150,10 +1151,10 @@ YY_DECL
 		}
 
 	{
-#line 85 "compiler/lexer/scanner.l"
+#line 86 "compiler/lexer/scanner.l"
 
 
-#line 1156 "compiler/generated/lex.yy.cpp"
+#line 1157 "compiler/generated/lex.yy.cpp"
 
 	while ( /*CONSTCOND*/1 )		/* loops until end-of-file is reached */
 		{
@@ -1224,24 +1225,24 @@ do_action:	/* This label is used only to access EOF actions. */
 
 case 1:
 YY_RULE_SETUP
-#line 87 "compiler/lexer/scanner.l"
+#line 88 "compiler/lexer/scanner.l"
 { /* ignore whitespace */ }
 	YY_BREAK
 case 2:
 /* rule 2 can match eol */
 YY_RULE_SETUP
-#line 88 "compiler/lexer/scanner.l"
+#line 89 "compiler/lexer/scanner.l"
 { yycolumn = 1; }
 	YY_BREAK
 case 3:
 YY_RULE_SETUP
-#line 90 "compiler/lexer/scanner.l"
+#line 91 "compiler/lexer/scanner.l"
 { /* single-line comment */ }
 	YY_BREAK
 case 4:
 /* rule 4 can match eol */
 YY_RULE_SETUP
-#line 91 "compiler/lexer/scanner.l"
+#line 92 "compiler/lexer/scanner.l"
 {
     /* multi-line comment: update line and column */
     for (int i = 0; i < yyleng; ++i) {
@@ -1253,212 +1254,212 @@ YY_RULE_SETUP
 	YY_BREAK
 case 5:
 YY_RULE_SETUP
-#line 100 "compiler/lexer/scanner.l"
+#line 101 "compiler/lexer/scanner.l"
 { return TOKEN_TYPE_SONKHA; }
 	YY_BREAK
 case 6:
 YY_RULE_SETUP
-#line 101 "compiler/lexer/scanner.l"
+#line 102 "compiler/lexer/scanner.l"
 { return TOKEN_TYPE_DOSOMIK; }
 	YY_BREAK
 case 7:
 YY_RULE_SETUP
-#line 102 "compiler/lexer/scanner.l"
+#line 103 "compiler/lexer/scanner.l"
 { return TOKEN_TYPE_BAKYA; }
 	YY_BREAK
 case 8:
 YY_RULE_SETUP
-#line 103 "compiler/lexer/scanner.l"
+#line 104 "compiler/lexer/scanner.l"
 { return TOKEN_TYPE_SOTTI; }
 	YY_BREAK
 case 9:
 YY_RULE_SETUP
-#line 104 "compiler/lexer/scanner.l"
+#line 105 "compiler/lexer/scanner.l"
 { return TOKEN_TYPE_SHUNNO; }
 	YY_BREAK
 case 10:
 YY_RULE_SETUP
-#line 105 "compiler/lexer/scanner.l"
+#line 106 "compiler/lexer/scanner.l"
 { return TOKEN_DHORO; }
 	YY_BREAK
 case 11:
 YY_RULE_SETUP
-#line 107 "compiler/lexer/scanner.l"
+#line 108 "compiler/lexer/scanner.l"
 { return TOKEN_JODI; }
 	YY_BREAK
 case 12:
 YY_RULE_SETUP
-#line 108 "compiler/lexer/scanner.l"
+#line 109 "compiler/lexer/scanner.l"
 { return TOKEN_NAHOLE; }
 	YY_BREAK
 case 13:
 YY_RULE_SETUP
-#line 109 "compiler/lexer/scanner.l"
+#line 110 "compiler/lexer/scanner.l"
 { return TOKEN_JOTOKHON; }
 	YY_BREAK
 case 14:
 YY_RULE_SETUP
-#line 110 "compiler/lexer/scanner.l"
+#line 111 "compiler/lexer/scanner.l"
 { return TOKEN_GHURIYE; }
 	YY_BREAK
 case 15:
 YY_RULE_SETUP
-#line 111 "compiler/lexer/scanner.l"
+#line 112 "compiler/lexer/scanner.l"
 { return TOKEN_BONDHO; }
 	YY_BREAK
 case 16:
 YY_RULE_SETUP
-#line 112 "compiler/lexer/scanner.l"
+#line 113 "compiler/lexer/scanner.l"
 { return TOKEN_CHALIYEJAO; }
 	YY_BREAK
 case 17:
 YY_RULE_SETUP
-#line 113 "compiler/lexer/scanner.l"
+#line 114 "compiler/lexer/scanner.l"
 { return TOKEN_KAJ; }
 	YY_BREAK
 case 18:
 YY_RULE_SETUP
-#line 114 "compiler/lexer/scanner.l"
+#line 115 "compiler/lexer/scanner.l"
 { return TOKEN_FEROT; }
 	YY_BREAK
 case 19:
 YY_RULE_SETUP
-#line 115 "compiler/lexer/scanner.l"
+#line 116 "compiler/lexer/scanner.l"
 { return TOKEN_DEKHAO; }
 	YY_BREAK
 case 20:
 YY_RULE_SETUP
-#line 116 "compiler/lexer/scanner.l"
+#line 117 "compiler/lexer/scanner.l"
 { return TOKEN_NAO; }
 	YY_BREAK
 case 21:
 YY_RULE_SETUP
-#line 117 "compiler/lexer/scanner.l"
+#line 118 "compiler/lexer/scanner.l"
 { return TOKEN_TRUE; }
 	YY_BREAK
 case 22:
 YY_RULE_SETUP
-#line 118 "compiler/lexer/scanner.l"
+#line 119 "compiler/lexer/scanner.l"
 { return TOKEN_FALSE; }
 	YY_BREAK
 case 23:
 YY_RULE_SETUP
-#line 120 "compiler/lexer/scanner.l"
+#line 121 "compiler/lexer/scanner.l"
 { return TOKEN_EQ; }
 	YY_BREAK
 case 24:
 YY_RULE_SETUP
-#line 121 "compiler/lexer/scanner.l"
+#line 122 "compiler/lexer/scanner.l"
 { return TOKEN_NEQ; }
 	YY_BREAK
 case 25:
 YY_RULE_SETUP
-#line 122 "compiler/lexer/scanner.l"
+#line 123 "compiler/lexer/scanner.l"
 { return TOKEN_LE; }
 	YY_BREAK
 case 26:
 YY_RULE_SETUP
-#line 123 "compiler/lexer/scanner.l"
+#line 124 "compiler/lexer/scanner.l"
 { return TOKEN_GE; }
 	YY_BREAK
 case 27:
 YY_RULE_SETUP
-#line 124 "compiler/lexer/scanner.l"
+#line 125 "compiler/lexer/scanner.l"
 { return TOKEN_LT; }
 	YY_BREAK
 case 28:
 YY_RULE_SETUP
-#line 125 "compiler/lexer/scanner.l"
+#line 126 "compiler/lexer/scanner.l"
 { return TOKEN_GT; }
 	YY_BREAK
 case 29:
 YY_RULE_SETUP
-#line 126 "compiler/lexer/scanner.l"
+#line 127 "compiler/lexer/scanner.l"
 { return TOKEN_AND; }
 	YY_BREAK
 case 30:
 YY_RULE_SETUP
-#line 127 "compiler/lexer/scanner.l"
+#line 128 "compiler/lexer/scanner.l"
 { return TOKEN_OR; }
 	YY_BREAK
 case 31:
 YY_RULE_SETUP
-#line 128 "compiler/lexer/scanner.l"
+#line 129 "compiler/lexer/scanner.l"
 { return TOKEN_NOT; }
 	YY_BREAK
 case 32:
 YY_RULE_SETUP
-#line 130 "compiler/lexer/scanner.l"
+#line 131 "compiler/lexer/scanner.l"
 { return TOKEN_PLUS; }
 	YY_BREAK
 case 33:
 YY_RULE_SETUP
-#line 131 "compiler/lexer/scanner.l"
+#line 132 "compiler/lexer/scanner.l"
 { return TOKEN_MINUS; }
 	YY_BREAK
 case 34:
 YY_RULE_SETUP
-#line 132 "compiler/lexer/scanner.l"
+#line 133 "compiler/lexer/scanner.l"
 { return TOKEN_STAR; }
 	YY_BREAK
 case 35:
 YY_RULE_SETUP
-#line 133 "compiler/lexer/scanner.l"
+#line 134 "compiler/lexer/scanner.l"
 { return TOKEN_SLASH; }
 	YY_BREAK
 case 36:
 YY_RULE_SETUP
-#line 134 "compiler/lexer/scanner.l"
+#line 135 "compiler/lexer/scanner.l"
 { return TOKEN_PERCENT; }
 	YY_BREAK
 case 37:
 YY_RULE_SETUP
-#line 135 "compiler/lexer/scanner.l"
+#line 136 "compiler/lexer/scanner.l"
 { return TOKEN_ASSIGN; }
 	YY_BREAK
 case 38:
 YY_RULE_SETUP
-#line 137 "compiler/lexer/scanner.l"
+#line 138 "compiler/lexer/scanner.l"
 { return TOKEN_LPAREN; }
 	YY_BREAK
 case 39:
 YY_RULE_SETUP
-#line 138 "compiler/lexer/scanner.l"
+#line 139 "compiler/lexer/scanner.l"
 { return TOKEN_RPAREN; }
 	YY_BREAK
 case 40:
 YY_RULE_SETUP
-#line 139 "compiler/lexer/scanner.l"
+#line 140 "compiler/lexer/scanner.l"
 { return TOKEN_LBRACE; }
 	YY_BREAK
 case 41:
 YY_RULE_SETUP
-#line 140 "compiler/lexer/scanner.l"
+#line 141 "compiler/lexer/scanner.l"
 { return TOKEN_RBRACE; }
 	YY_BREAK
 case 42:
 YY_RULE_SETUP
-#line 141 "compiler/lexer/scanner.l"
+#line 142 "compiler/lexer/scanner.l"
 { return TOKEN_LBRACKET; }
 	YY_BREAK
 case 43:
 YY_RULE_SETUP
-#line 142 "compiler/lexer/scanner.l"
+#line 143 "compiler/lexer/scanner.l"
 { return TOKEN_RBRACKET; }
 	YY_BREAK
 case 44:
 YY_RULE_SETUP
-#line 143 "compiler/lexer/scanner.l"
+#line 144 "compiler/lexer/scanner.l"
 { return TOKEN_COMMA; }
 	YY_BREAK
 case 45:
 YY_RULE_SETUP
-#line 144 "compiler/lexer/scanner.l"
+#line 145 "compiler/lexer/scanner.l"
 { return TOKEN_SEMICOLON; }
 	YY_BREAK
 case 46:
 YY_RULE_SETUP
-#line 146 "compiler/lexer/scanner.l"
+#line 147 "compiler/lexer/scanner.l"
 {
     yylval->float_val = std::atof(yytext);
     return TOKEN_FLOAT_LITERAL;
@@ -1466,7 +1467,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 47:
 YY_RULE_SETUP
-#line 151 "compiler/lexer/scanner.l"
+#line 152 "compiler/lexer/scanner.l"
 {
     yylval->int_val = parse_bengali_or_ascii_int(yytext);
     return TOKEN_INT_LITERAL;
@@ -1474,7 +1475,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 48:
 YY_RULE_SETUP
-#line 156 "compiler/lexer/scanner.l"
+#line 157 "compiler/lexer/scanner.l"
 {
     yylval->str_val = unescape_string(yytext, yyleng);
     return TOKEN_STRING_LITERAL;
@@ -1482,7 +1483,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 49:
 YY_RULE_SETUP
-#line 161 "compiler/lexer/scanner.l"
+#line 162 "compiler/lexer/scanner.l"
 {
     yylval->str_val = strdup(yytext);
     return TOKEN_IDENTIFIER;
@@ -1490,7 +1491,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 50:
 YY_RULE_SETUP
-#line 166 "compiler/lexer/scanner.l"
+#line 167 "compiler/lexer/scanner.l"
 {
     // Invalid token reporting
     /* ignore or report */
@@ -1498,10 +1499,10 @@ YY_RULE_SETUP
 	YY_BREAK
 case 51:
 YY_RULE_SETUP
-#line 171 "compiler/lexer/scanner.l"
+#line 172 "compiler/lexer/scanner.l"
 ECHO;
 	YY_BREAK
-#line 1504 "compiler/generated/lex.yy.cpp"
+#line 1505 "compiler/generated/lex.yy.cpp"
 case YY_STATE_EOF(INITIAL):
 	yyterminate();
 
@@ -2705,6 +2706,6 @@ void yyfree (void * ptr , yyscan_t yyscanner)
 
 #define YYTABLES_NAME "yytables"
 
-#line 171 "compiler/lexer/scanner.l"
+#line 172 "compiler/lexer/scanner.l"
 
 
