@@ -1,0 +1,31 @@
+// NEXORA BanglaScript — Standard Library & BanglaCode-Style Showcase
+
+dhoro naam = "  BanglaScript  ";
+dhoro clean = chhanto(naam);
+
+dekho("=== String & Type Functions ===");
+dekho("Original:", clean, "| Length:", dorghyo(clean));
+dekho("Upper:", boroHater(clean), "| Lower:", chotoHater(clean));
+dekho("Replaced:", bodlo(clean, "Script", "Code"));
+dekho("Contains 'Bangla':", ache_text(clean, "Bangla"));
+dekho("Type of clean:", dhoron(clean));
+
+dekho("=== Math Functions ===");
+dekho("sqrt(144) =", borgomul(144));
+dekho("2^10 =", kache(ghat(2, 10)));
+dekho("min(15, 7) =", choto(15, 7), "| max(15, 7) =", boro(15, 7));
+dekho("abs(-42) =", niratek(-42));
+dekho("Random [0,1):", lotto());
+
+dekho("=== ghuriye (For Loop) & Arrays ===");
+sonkha nums[5] = {5, 10, 15, 20, 25};
+dhoro total = 0;
+ghuriye (dhoro i = 0; i < dorghyo(nums); i = i + 1) {
+    total = total + nums[i];
+}
+dekho("Array sum:", total);
+
+dekho("=== Cross-Platform System Info ===");
+dekho("OS:", os_naam(), "| Arch:", bibhag(), "| CPUs:", cpu_sonkha());
+dekho("Timestamp (ms):", somoy());
+dekho("Current Dir:", kaj_directory());

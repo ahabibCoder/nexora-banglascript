@@ -133,8 +133,11 @@ class NexoraIDE:
         script_dir = os.path.dirname(os.path.abspath(__file__))
         candidates = [
             os.path.join(script_dir, "..", "build", "bin", "banglascript.exe"),
+            os.path.join(script_dir, "..", "build", "bin", "banglascript"),
             os.path.join(script_dir, "..", "bin", "banglascript.exe"),
+            os.path.join(script_dir, "..", "bin", "banglascript"),
             os.path.join(script_dir, "..", "build", "bin", "bs.exe"),
+            os.path.join(script_dir, "..", "build", "bin", "bs"),
             "banglascript",
             "bs"
         ]
@@ -292,10 +295,10 @@ class NexoraIDE:
             self.editor.tag_remove(tag, "1.0", tk.END)
 
         import re
-        types = r'\b(sonkha|dosomik|bakya|sotti|shunno|সংখ্যা|দশমিক|বাক্য|সত্যি|শূন্য)\b'
-        keywords = r'\b(jodi|nahole|jotokhon|bondho|chaliyejao|kaj|ferot|যদি|নাহলে|যতক্ষণ|বন্ধ|চালিয়েযাও|কাজ|ফেরত)\b'
-        builtins = r'\b(dekhao|nao|দেখাও|নাও)\b'
-        booleans = r'\b(true|false|সত্য|মিথ্যা)\b'
+        types = r'\b(sonkha|dosomik|bakya|sotti|shunno|dhoro|সংখ্যা|দশমিক|বাক্য|সত্যি|শূন্য|ধরো)\b'
+        keywords = r'\b(jodi|nahole|jotokhon|jotokkhon|ghuriye|bondho|thamo|chaliyejao|chharo|kaj|ferot|ferao|যদি|নাহলে|যতক্ষণ|ঘুরিয়ে|বন্ধ|থামো|চালিয়েযাও|ছাড়ো|কাজ|ফেরত|ফেরাও)\b'
+        builtins = r'\b(dekhao|dekho|nao|দেখাও|দেখো|নাও|borgomul|ghat|niche|upore|kache|niratek|choto|boro|lotto|sin_kon|cos_kon|tan_kon|log_man|dorghyo|kato|boroHater|chotoHater|chhanto|chhanto_shuru|chhanto_shesh|khojo|shesh_khojo|angsho|bodlo|ache_text|shuru_diye|shesh_diye|baro|okkhor|okkhor_code|tulona_text|lipi|purno_sonkhya|doshomik_sonkhya|dhoron|bondho_program|poro|lekho|joro_lekho|ache_ki|file_akar|folder_banao|muke_felo|file_rename|kaj_directory|somoy|tarikh_ekhon|shomoy_ekhon|process_ghum|os_naam|bibhag|cpu_sonkha|poribesh|chalan)\b'
+        booleans = r'\b(true|false|mittha|সত্য|মিথ্যা)\b'
         strings = r'\"([^\"\\\n]|\\.)*\"'
         comments = r'//.*$'
         numbers = r'\b[0-9]+(\.[0-9]+)?\b|[০-৯]+'

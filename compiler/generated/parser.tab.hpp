@@ -76,42 +76,44 @@ namespace banglascript {
     TOKEN_TYPE_BAKYA = 264,        /* "bakya"  */
     TOKEN_TYPE_SOTTI = 265,        /* "sotti"  */
     TOKEN_TYPE_SHUNNO = 266,       /* "shunno"  */
-    TOKEN_JODI = 267,              /* "jodi"  */
-    TOKEN_NAHOLE = 268,            /* "nahole"  */
-    TOKEN_JOTOKHON = 269,          /* "jotokhon"  */
-    TOKEN_BONDHO = 270,            /* "bondho"  */
-    TOKEN_CHALIYEJAO = 271,        /* "chaliyejao"  */
-    TOKEN_KAJ = 272,               /* "kaj"  */
-    TOKEN_FEROT = 273,             /* "ferot"  */
-    TOKEN_DEKHAO = 274,            /* "dekhao"  */
-    TOKEN_NAO = 275,               /* "nao"  */
-    TOKEN_TRUE = 276,              /* "true"  */
-    TOKEN_FALSE = 277,             /* "false"  */
-    TOKEN_PLUS = 278,              /* "+"  */
-    TOKEN_MINUS = 279,             /* "-"  */
-    TOKEN_STAR = 280,              /* "*"  */
-    TOKEN_SLASH = 281,             /* "/"  */
-    TOKEN_PERCENT = 282,           /* "%"  */
-    TOKEN_ASSIGN = 283,            /* "="  */
-    TOKEN_EQ = 284,                /* "=="  */
-    TOKEN_NEQ = 285,               /* "!="  */
-    TOKEN_LT = 286,                /* "<"  */
-    TOKEN_LE = 287,                /* "<="  */
-    TOKEN_GT = 288,                /* ">"  */
-    TOKEN_GE = 289,                /* ">="  */
-    TOKEN_AND = 290,               /* "&&"  */
-    TOKEN_OR = 291,                /* "||"  */
-    TOKEN_NOT = 292,               /* "!"  */
-    TOKEN_LPAREN = 293,            /* "("  */
-    TOKEN_RPAREN = 294,            /* ")"  */
-    TOKEN_LBRACE = 295,            /* "{"  */
-    TOKEN_RBRACE = 296,            /* "}"  */
-    TOKEN_LBRACKET = 297,          /* "["  */
-    TOKEN_RBRACKET = 298,          /* "]"  */
-    TOKEN_COMMA = 299,             /* ","  */
-    TOKEN_SEMICOLON = 300,         /* ";"  */
-    LOWER_THAN_ELSE = 301,         /* LOWER_THAN_ELSE  */
-    UMINUS = 302                   /* UMINUS  */
+    TOKEN_DHORO = 267,             /* "dhoro"  */
+    TOKEN_JODI = 268,              /* "jodi"  */
+    TOKEN_NAHOLE = 269,            /* "nahole"  */
+    TOKEN_JOTOKHON = 270,          /* "jotokhon"  */
+    TOKEN_GHURIYE = 271,           /* "ghuriye"  */
+    TOKEN_BONDHO = 272,            /* "bondho"  */
+    TOKEN_CHALIYEJAO = 273,        /* "chaliyejao"  */
+    TOKEN_KAJ = 274,               /* "kaj"  */
+    TOKEN_FEROT = 275,             /* "ferot"  */
+    TOKEN_DEKHAO = 276,            /* "dekhao"  */
+    TOKEN_NAO = 277,               /* "nao"  */
+    TOKEN_TRUE = 278,              /* "true"  */
+    TOKEN_FALSE = 279,             /* "false"  */
+    TOKEN_PLUS = 280,              /* "+"  */
+    TOKEN_MINUS = 281,             /* "-"  */
+    TOKEN_STAR = 282,              /* "*"  */
+    TOKEN_SLASH = 283,             /* "/"  */
+    TOKEN_PERCENT = 284,           /* "%"  */
+    TOKEN_ASSIGN = 285,            /* "="  */
+    TOKEN_EQ = 286,                /* "=="  */
+    TOKEN_NEQ = 287,               /* "!="  */
+    TOKEN_LT = 288,                /* "<"  */
+    TOKEN_LE = 289,                /* "<="  */
+    TOKEN_GT = 290,                /* ">"  */
+    TOKEN_GE = 291,                /* ">="  */
+    TOKEN_AND = 292,               /* "&&"  */
+    TOKEN_OR = 293,                /* "||"  */
+    TOKEN_NOT = 294,               /* "!"  */
+    TOKEN_LPAREN = 295,            /* "("  */
+    TOKEN_RPAREN = 296,            /* ")"  */
+    TOKEN_LBRACE = 297,            /* "{"  */
+    TOKEN_RBRACE = 298,            /* "}"  */
+    TOKEN_LBRACKET = 299,          /* "["  */
+    TOKEN_RBRACKET = 300,          /* "]"  */
+    TOKEN_COMMA = 301,             /* ","  */
+    TOKEN_SEMICOLON = 302,         /* ";"  */
+    LOWER_THAN_ELSE = 303,         /* LOWER_THAN_ELSE  */
+    UMINUS = 304                   /* UMINUS  */
   };
   typedef enum yytokentype yytoken_kind_t;
 #endif
@@ -136,7 +138,7 @@ union YYSTYPE
     std::vector<banglascript::ExprPtr>* expr_list;
     std::vector<banglascript::Parameter>* param_list;
 
-#line 140 "compiler/generated/parser.tab.hpp"
+#line 142 "compiler/generated/parser.tab.hpp"
 
 };
 typedef union YYSTYPE YYSTYPE;
@@ -169,6 +171,6 @@ int yyparse (banglascript::Driver& driver, void* yyscanner);
     int yylex(YYSTYPE* yylval_param, YYLTYPE* yyloc_param, void* yyscanner);
     void yyerror(YYLTYPE* yyloc_param, banglascript::Driver& driver, void* yyscanner, const char* msg);
 
-#line 173 "compiler/generated/parser.tab.hpp"
+#line 175 "compiler/generated/parser.tab.hpp"
 
 #endif /* !YY_YY_COMPILER_GENERATED_PARSER_TAB_HPP_INCLUDED  */

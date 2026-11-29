@@ -20,6 +20,7 @@ enum class ASTNodeType {
     ExprStmt,
     IfStmt,
     WhileStmt,
+    ForStmt,
     BreakStmt,
     ContinueStmt,
     ReturnStmt,

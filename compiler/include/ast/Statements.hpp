@@ -47,6 +47,7 @@ public:
           varType_(type), name_(std::move(name)), initializer_(std::move(init)) {}
 
     DataType getVarType() const { return varType_; }
+    void setVarType(DataType type) { varType_ = type; }
     const std::string& getName() const { return name_; }
     ExpressionNode* getInitializer() const { return initializer_.get(); }
     bool hasInitializer() const { return initializer_ != nullptr; }
@@ -117,6 +118,26 @@ private:
     StmtPtr body_;
 };
 
+class ForStmt : public StatementNode {
+public:
+    ForStmt(StmtPtr init, ExprPtr condition, ExprPtr step, StmtPtr body, SourceSpan span = SourceSpan())
+        : StatementNode(ASTNodeType::ForStmt, std::move(span)),
+          init_(std::move(init)), condition_(std::move(condition)), step_(std::move(step)), body_(std::move(body)) {}
+
+    StatementNode* getInit() const { return init_.get(); }
+    ExpressionNode* getCondition() const { return condition_.get(); }
+    ExpressionNode* getStep() const { return step_.get(); }
+    StatementNode* getBody() const { return body_.get(); }
+
+    void accept(ASTVisitor& visitor) override;
+
+private:
+    StmtPtr init_;
+    ExprPtr condition_;
+    ExprPtr step_;
+    StmtPtr body_;
+};
+
 class BreakStmt : public StatementNode {
 public:
     explicit BreakStmt(SourceSpan span = SourceSpan())
@@ -150,14 +171,20 @@ private:
 class PrintStmt : public StatementNode {
 public:
     explicit PrintStmt(ExprPtr expr, SourceSpan span = SourceSpan())
-        : StatementNode(ASTNodeType::PrintStmt, std::move(span)), expression_(std::move(expr)) {}
+        : StatementNode(ASTNodeType::PrintStmt, std::move(span)) {
+        expressions_.push_back(std::move(expr));
+    }
 
-    ExpressionNode* getExpression() const { return expression_.get(); }
+    explicit PrintStmt(std::vector<ExprPtr> exprs, SourceSpan span = SourceSpan())
+        : StatementNode(ASTNodeType::PrintStmt, std::move(span)), expressions_(std::move(exprs)) {}
+
+    ExpressionNode* getExpression() const { return expressions_.empty() ? nullptr : expressions_[0].get(); }
+    const std::vector<ExprPtr>& getExpressions() const { return expressions_; }
 
     void accept(ASTVisitor& visitor) override;
 
 private:
-    ExprPtr expression_;
+    std::vector<ExprPtr> expressions_;
 };
 
 class InputStmt : public StatementNode {

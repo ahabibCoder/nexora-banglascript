@@ -102,18 +102,20 @@ STRING      \"([^\"\\\n]|\\.)*\"
 "bakya"|"বাক্য"         { return TOKEN_TYPE_BAKYA; }
 "sotti"|"সত্যি"         { return TOKEN_TYPE_SOTTI; }
 "shunno"|"শূন্য"        { return TOKEN_TYPE_SHUNNO; }
+"dhoro"|"ধরো"          { return TOKEN_DHORO; }
 
 "jodi"|"যদি"           { return TOKEN_JODI; }
 "nahole"|"নাহলে"       { return TOKEN_NAHOLE; }
-"jotokhon"|"যতক্ষণ"     { return TOKEN_JOTOKHON; }
-"bondho"|"বন্ধ"         { return TOKEN_BONDHO; }
-"chaliyejao"|"চালিয়েযাও" { return TOKEN_CHALIYEJAO; }
+"jotokhon"|"jotokkhon"|"যতক্ষণ"     { return TOKEN_JOTOKHON; }
+"ghuriye"|"ঘুরিয়ে"     { return TOKEN_GHURIYE; }
+"bondho"|"thamo"|"বন্ধ"|"থামো"        { return TOKEN_BONDHO; }
+"chaliyejao"|"chharo"|"চালিয়েযাও"|"ছাড়ো" { return TOKEN_CHALIYEJAO; }
 "kaj"|"কাজ"           { return TOKEN_KAJ; }
-"ferot"|"ফেরত"         { return TOKEN_FEROT; }
-"dekhao"|"দেখাও"       { return TOKEN_DEKHAO; }
+"ferot"|"ferao"|"ফেরত"|"ফেরাও"        { return TOKEN_FEROT; }
+"dekhao"|"dekho"|"দেখাও"|"দেখো"       { return TOKEN_DEKHAO; }
 "nao"|"নাও"           { return TOKEN_NAO; }
 "true"|"সত্য"          { return TOKEN_TRUE; }
-"false"|"মিথ্যা"       { return TOKEN_FALSE; }
+"false"|"mittha"|"মিথ্যা"             { return TOKEN_FALSE; }
 
 "=="        { return TOKEN_EQ; }
 "!="        { return TOKEN_NEQ; }

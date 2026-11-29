@@ -60,10 +60,12 @@ namespace banglascript {
 %token TOKEN_TYPE_BAKYA    "bakya"
 %token TOKEN_TYPE_SOTTI    "sotti"
 %token TOKEN_TYPE_SHUNNO   "shunno"
+%token TOKEN_DHORO         "dhoro"
 
 %token TOKEN_JODI          "jodi"
 %token TOKEN_NAHOLE        "nahole"
 %token TOKEN_JOTOKHON      "jotokhon"
+%token TOKEN_GHURIYE       "ghuriye"
 %token TOKEN_BONDHO        "bondho"
 %token TOKEN_CHALIYEJAO    "chaliyejao"
 %token TOKEN_KAJ           "kaj"
@@ -116,7 +118,7 @@ namespace banglascript {
 %type <expr_list>  arg_list args flat_init_list flat_init_rows
 %type <stmt_list>  statement_list
 %type <func_node>  function_decl
-%type <stmt_node>  statement var_decl if_statement while_statement break_statement continue_statement return_statement print_statement input_statement expr_statement block
+%type <stmt_node>  statement var_decl if_statement while_statement for_statement break_statement continue_statement return_statement print_statement input_statement expr_statement block
 %type <expr_node>  expression
 
 %start root
@@ -197,6 +199,7 @@ statement
     : var_decl
     | if_statement
     | while_statement
+    | for_statement
     | break_statement
     | continue_statement
     | return_statement
@@ -218,6 +221,12 @@ var_decl
           std::string name($2);
           free($2);
           $$ = new banglascript::VarDeclStmt($1, name, banglascript::ExprPtr($4));
+      }
+    | TOKEN_DHORO TOKEN_IDENTIFIER TOKEN_ASSIGN expression TOKEN_SEMICOLON
+      {
+          std::string name($2);
+          free($2);
+          $$ = new banglascript::VarDeclStmt(banglascript::DataType::Unknown, name, banglascript::ExprPtr($4));
       }
     | type TOKEN_IDENTIFIER TOKEN_LBRACKET TOKEN_INT_LITERAL TOKEN_RBRACKET TOKEN_SEMICOLON
       {
@@ -297,6 +306,17 @@ while_statement
       }
     ;
 
+for_statement
+    : TOKEN_GHURIYE TOKEN_LPAREN var_decl expression TOKEN_SEMICOLON expression TOKEN_RPAREN statement
+      {
+          $$ = new banglascript::ForStmt(banglascript::StmtPtr($3), banglascript::ExprPtr($4), banglascript::ExprPtr($6), banglascript::StmtPtr($8));
+      }
+    | TOKEN_GHURIYE TOKEN_LPAREN expr_statement expression TOKEN_SEMICOLON expression TOKEN_RPAREN statement
+      {
+          $$ = new banglascript::ForStmt(banglascript::StmtPtr($3), banglascript::ExprPtr($4), banglascript::ExprPtr($6), banglascript::StmtPtr($8));
+      }
+    ;
+
 break_statement
     : TOKEN_BONDHO TOKEN_SEMICOLON
       {
@@ -323,9 +343,10 @@ return_statement
     ;
 
 print_statement
-    : TOKEN_DEKHAO TOKEN_LPAREN expression TOKEN_RPAREN TOKEN_SEMICOLON
+    : TOKEN_DEKHAO TOKEN_LPAREN args TOKEN_RPAREN TOKEN_SEMICOLON
       {
-          $$ = new banglascript::PrintStmt(banglascript::ExprPtr($3));
+          $$ = new banglascript::PrintStmt(std::move(*$3));
+          delete $3;
       }
     ;
 

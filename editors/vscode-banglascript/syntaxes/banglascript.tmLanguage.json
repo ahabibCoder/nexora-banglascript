@@ -57,7 +57,7 @@
       "patterns": [
         {
           "name": "storage.type.banglascript",
-          "match": "\\b(sonkha|dosomik|bakya|sotti|shunno)\\b|\\b(সংখ্যা|দশমিক|বাক্য|সত্যি|শূন্য)\\b"
+          "match": "\\b(sonkha|dosomik|bakya|sotti|shunno|dhoro)\\b|\\b(সংখ্যা|দশমিক|বাক্য|সত্যি|শূন্য|ধরো)\\b"
         }
       ]
     },
@@ -65,7 +65,7 @@
       "patterns": [
         {
           "name": "keyword.control.banglascript",
-          "match": "\\b(jodi|nahole|jotokhon|bondho|chaliyejao|ferot)\\b|\\b(যদি|নাহলে|যতক্ষণ|বন্ধ|চালিয়েযাও|ফেরত)\\b"
+          "match": "\\b(jodi|nahole|jotokhon|jotokkhon|ghuriye|bondho|thamo|chaliyejao|chharo|ferot|ferao)\\b|\\b(যদি|নাহলে|যতক্ষণ|ঘুরিয়ে|বন্ধ|থামো|চালিয়েযাও|ছাড়ো|ফেরত|ফেরাও)\\b"
         },
         {
           "name": "keyword.declaration.banglascript",
@@ -73,7 +73,7 @@
         },
         {
           "name": "support.function.builtin.banglascript",
-          "match": "\\b(dekhao|nao)\\b|\\b(দেখাও|নাও)\\b"
+          "match": "\\b(dekhao|dekho|nao|borgomul|ghat|niche|upore|kache|niratek|choto|boro|lotto|sin_kon|cos_kon|tan_kon|log_man|dorghyo|kato|boroHater|chotoHater|chhanto|chhanto_shuru|chhanto_shesh|khojo|shesh_khojo|angsho|bodlo|ache_text|shuru_diye|shesh_diye|baro|okkhor|okkhor_code|tulona_text|lipi|purno_sonkhya|doshomik_sonkhya|dhoron|bondho_program|poro|lekho|joro_lekho|ache_ki|file_akar|folder_banao|muke_felo|file_rename|kaj_directory|somoy|tarikh_ekhon|shomoy_ekhon|process_ghum|os_naam|bibhag|cpu_sonkha|poribesh|chalan)\\b|\\b(দেখাও|দেখো|নাও)\\b"
         }
       ]
     },
@@ -81,7 +81,7 @@
       "patterns": [
         {
           "name": "constant.language.boolean.banglascript",
-          "match": "\\b(true|false)\\b|\\b(সত্য|মিথ্যা)\\b"
+          "match": "\\b(true|false|mittha)\\b|\\b(সত্য|মিথ্যা)\\b"
         }
       ]
     },

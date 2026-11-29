@@ -45,11 +45,11 @@ Source Code (.bs)
 
 ---
 
-## 🚀 Quick Start (Windows)
+## 🚀 Quick Start (Windows & Linux / macOS)
 
-### 1. Build the Project
+### 🪟 Windows
+#### 1. Build the Project
 Open PowerShell in the project directory:
-
 ```powershell
 cmake -B build -G "MinGW Makefiles" -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_C_COMPILER=clang
 cmake --build build
@@ -60,12 +60,46 @@ This compiles:
 - `build/bin/bs.exe` — Convenient short command alias
 - `build/bin/banglascript_tests.exe` — Automated test suite
 
-### 2. 1-Click Install to System PATH
-Run the installer script:
+#### 2. 1-Click Install to System PATH & IDEs
 ```powershell
 .\installers\windows\install.bat
 ```
-Now `banglascript` and `bs` are available globally from any PowerShell or CMD terminal!
+Now `banglascript` and `bs` are available globally from any PowerShell/CMD terminal, and the extension is installed in VS Code & Antigravity IDE!
+
+---
+
+### 🐧 Linux & 🍎 macOS
+#### 1. Install Build Tools & Compile
+```bash
+# Ubuntu / Debian:
+sudo apt-get update && sudo apt-get install -y cmake g++ flex bison
+
+# Build:
+cmake -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+```
+
+#### 2. 1-Click System Install (`/usr/local/bin`)
+```bash
+chmod +x installers/linux/install.sh
+./installers/linux/install.sh
+```
+Now `banglascript` and `bs` are available globally from any Linux/macOS terminal!
+
+---
+
+## 📦 Built-in Standard Library & Advanced Features
+
+BanglaScript includes **1D & 2D Arrays**, **`dhoro` type inference**, **`ghuriye` (`for`) loops**, **multi-argument `dekhao`/`dekho`**, and **45+ cross-platform built-in functions** inspired by BanglaCode:
+
+| Category | Built-in Functions |
+| :--- | :--- |
+| **Keywords & Loops** | `dhoro` / `ধরো` (auto type), `ghuriye` / `ঘুরিয়ে` (`for`), `jotokhon`/`jotokkhon` (`while`), `thamo`/`bondho`, `chharo`/`chaliyejao`, `ferao`/`ferot`, `dekho`/`dekhao` |
+| **Math** | `borgomul(x)`, `ghat(base, exp)`, `niche(x)`, `upore(x)`, `kache(x)`, `niratek(x)`, `choto(a, b)`, `boro(a, b)`, `lotto()`, `sin_kon(x)`, `cos_kon(x)`, `tan_kon(x)`, `log_man(x)` |
+| **Strings & Arrays** | `dorghyo(s_or_arr)`, `kato(s, ...)`, `boroHater(s)`, `chotoHater(s)`, `chhanto(s)`, `chhanto_shuru(s)`, `chhanto_shesh(s)`, `khojo(s, sub)`, `shesh_khojo(s, sub)`, `angsho(s, start, end)`, `bodlo(s, old, new)`, `ache_text(s, part)`, `shuru_diye(s, p)`, `shesh_diye(s, p)`, `baro(s, n)`, `okkhor(s, i)`, `okkhor_code(s, i)`, `tulona_text(a, b)` |
+| **Conversion & Utils** | `lipi(x)`, `purno_sonkhya(x)`, `doshomik_sonkhya(x)`, `dhoron(x)`, `bondho_program(code)` |
+| **File I/O** | `poro(path)`, `lekho(path, text)`, `joro_lekho(path, text)`, `ache_ki(path)`, `file_akar(path)`, `folder_banao(path)`, `muke_felo(path)`, `file_rename(old, new)`, `kaj_directory()` |
+| **Time & System** | `somoy()`, `tarikh_ekhon()`, `shomoy_ekhon()`, `process_ghum(ms)`, `os_naam()`, `bibhag()`, `cpu_sonkha()`, `poribesh(name)`, `chalan(cmd)` |
 
 ---
 

@@ -12,6 +12,7 @@ class BlockStmt;
 class ExprStmt;
 class IfStmt;
 class WhileStmt;
+class ForStmt;
 class BreakStmt;
 class ContinueStmt;
 class ReturnStmt;
@@ -39,6 +40,7 @@ public:
     virtual void visit(ExprStmt& node) = 0;
     virtual void visit(IfStmt& node) = 0;
     virtual void visit(WhileStmt& node) = 0;
+    virtual void visit(ForStmt& node) = 0;
     virtual void visit(BreakStmt& node) = 0;
     virtual void visit(ContinueStmt& node) = 0;
     virtual void visit(ReturnStmt& node) = 0;

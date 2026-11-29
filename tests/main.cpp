@@ -203,6 +203,46 @@ void test_optimizer_constant_folding() {
     std::cout << "PASSED" << std::endl;
 }
 
+void test_arrays_and_banglacode_stdlib() {
+    std::cout << "[TEST] Running Arrays, ghuriye, dhoro & Built-in Stdlib... " << std::flush;
+    std::string code = R"(
+        dhoro msg = "  BanglaScript  ";
+        dhoro trimmed = chhanto(msg);
+        dhoro upper = boroHater(trimmed);
+        dhoro sum = 0;
+
+        sonkha arr[4] = {10, 20, 30, 40};
+        ghuriye (dhoro i = 0; i < dorghyo(arr); i = i + 1) {
+            sum = sum + arr[i];
+        }
+
+        dhoro sq = kache(borgomul(144));
+        dhoro pw = kache(ghat(2, 5));
+        dhoro mn = choto(9, 4);
+        dhoro os = os_naam();
+
+        dekho(upper, sum, sq, pw, mn, dorghyo(trimmed), os);
+    )";
+
+    DiagnosticsEngine diag;
+    Driver driver(diag);
+    BS_TEST_ASSERT(driver.parseString(code));
+
+    TypeChecker tc(diag);
+    BS_TEST_ASSERT(tc.check(*driver.getAST()));
+
+    TACGenerator tacGen;
+    TACProgram tac = tacGen.generate(*driver.getAST());
+
+    std::stringstream ss;
+    VirtualMachine vm(std::cin, ss, std::cerr);
+    BS_TEST_ASSERT(vm.execute(tac) == 0);
+
+    std::string out = ss.str();
+    BS_TEST_ASSERT(out.find("BANGLASCRIPT 100 12 32 4 12") != std::string::npos);
+    std::cout << "PASSED" << std::endl;
+}
+
 int main() {
     std::cout << "\n============================================\n"
               << "   BanglaScript Automated Test Suite        \n"
@@ -214,7 +254,8 @@ int main() {
     test_bengali_unicode_keywords();
     test_semantic_errors_detection();
     test_optimizer_constant_folding();
+    test_arrays_and_banglacode_stdlib();
 
-    std::cout << "\n\033[1;32m>>> ALL 6 TEST SUITES PASSED CLEANLY! <<<\033[0m\n\n";
+    std::cout << "\n\033[1;32m>>> ALL 7 TEST SUITES PASSED CLEANLY! <<<\033[0m\n\n";
     return 0;
 }

@@ -124,6 +124,40 @@ void TACGenerator::visit(WhileStmt& node) {
     continueStack_.pop();
 }
 
+void TACGenerator::visit(ForStmt& node) {
+    if (node.getInit()) {
+        node.getInit()->accept(*this);
+    }
+
+    std::string condLabel = newLabel();
+    std::string stepLabel = newLabel();
+    std::string endLabel = newLabel();
+
+    breakStack_.push(endLabel);
+    continueStack_.push(stepLabel);
+
+    emit(Opcode::Label, "", "", condLabel);
+    if (node.getCondition()) {
+        node.getCondition()->accept(*this);
+        emit(Opcode::JumpIfFalse, lastResult_, "", endLabel);
+    }
+
+    if (node.getBody()) {
+        node.getBody()->accept(*this);
+    }
+
+    emit(Opcode::Label, "", "", stepLabel);
+    if (node.getStep()) {
+        node.getStep()->accept(*this);
+    }
+
+    emit(Opcode::Jump, "", "", condLabel);
+    emit(Opcode::Label, "", "", endLabel);
+
+    breakStack_.pop();
+    continueStack_.pop();
+}
+
 void TACGenerator::visit(BreakStmt&) {
     if (!breakStack_.empty()) {
         emit(Opcode::Jump, "", "", breakStack_.top());
@@ -146,10 +180,26 @@ void TACGenerator::visit(ReturnStmt& node) {
 }
 
 void TACGenerator::visit(PrintStmt& node) {
-    if (node.getExpression()) {
-        node.getExpression()->accept(*this);
-        emit(Opcode::Print, lastResult_, "", "", node.getExpression()->getInferredType());
+    const auto& exprs = node.getExpressions();
+    if (exprs.empty()) return;
+
+    if (exprs.size() == 1) {
+        exprs[0]->accept(*this);
+        emit(Opcode::Print, lastResult_, "", "", exprs[0]->getInferredType());
+        return;
     }
+
+    exprs[0]->accept(*this);
+    std::string acc = lastResult_;
+    for (size_t i = 1; i < exprs.size(); ++i) {
+        std::string spTemp = newTemp();
+        emit(Opcode::Add, acc, "\" \"", spTemp, DataType::Bakya);
+        exprs[i]->accept(*this);
+        std::string nextTemp = newTemp();
+        emit(Opcode::Add, spTemp, lastResult_, nextTemp, DataType::Bakya);
+        acc = nextTemp;
+    }
+    emit(Opcode::Print, acc, "", "", DataType::Bakya);
 }
 
 void TACGenerator::visit(InputStmt& node) {

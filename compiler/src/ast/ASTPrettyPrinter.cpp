@@ -154,6 +154,34 @@ void ASTPrettyPrinter::visit(WhileStmt& node) {
     popIndent();
 }
 
+void ASTPrettyPrinter::visit(ForStmt& node) {
+    out_ << "ForStmt (ghuriye)\n";
+    if (node.getInit()) {
+        printIndent(false);
+        pushIndent(false);
+        node.getInit()->accept(*this);
+        popIndent();
+    }
+    if (node.getCondition()) {
+        printIndent(false);
+        pushIndent(false);
+        node.getCondition()->accept(*this);
+        popIndent();
+    }
+    if (node.getStep()) {
+        printIndent(false);
+        pushIndent(false);
+        node.getStep()->accept(*this);
+        popIndent();
+    }
+    if (node.getBody()) {
+        printIndent(true);
+        pushIndent(true);
+        node.getBody()->accept(*this);
+        popIndent();
+    }
+}
+
 void ASTPrettyPrinter::visit(BreakStmt&) {
     out_ << "BreakStmt (bondho)\n";
 }
@@ -174,10 +202,12 @@ void ASTPrettyPrinter::visit(ReturnStmt& node) {
 
 void ASTPrettyPrinter::visit(PrintStmt& node) {
     out_ << "PrintStmt (dekhao)\n";
-    if (node.getExpression()) {
-        printIndent(true);
-        pushIndent(true);
-        node.getExpression()->accept(*this);
+    const auto& exprs = node.getExpressions();
+    for (size_t i = 0; i < exprs.size(); ++i) {
+        bool isLast = (i == exprs.size() - 1);
+        printIndent(isLast);
+        pushIndent(isLast);
+        exprs[i]->accept(*this);
         popIndent();
     }
 }

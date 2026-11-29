@@ -1,4 +1,5 @@
 #include "semantic/TypeChecker.hpp"
+#include "common/Builtins.hpp"
 
 namespace banglascript {
 
@@ -64,6 +65,12 @@ static DataType inferExprType(ExpressionNode* expr, const std::unordered_map<std
         auto it = localTypes.find(var->getName());
         if (it != localTypes.end()) return it->second;
     }
+    if (expr->getNodeType() == ASTNodeType::CallExpr) {
+        auto call = static_cast<CallExpr*>(expr);
+        const auto& builtins = getBuiltinFunctions();
+        auto bit = builtins.find(call->getCallee());
+        if (bit != builtins.end()) return bit->second.returnType;
+    }
     return DataType::Sonkha;
 }
 
@@ -98,6 +105,10 @@ static DataType inferReturnType(StatementNode* stmt, std::unordered_map<std::str
     if (stmt->getNodeType() == ASTNodeType::WhileStmt) {
         auto ws = static_cast<WhileStmt*>(stmt);
         return inferReturnType(ws->getBody(), localTypes);
+    }
+    if (stmt->getNodeType() == ASTNodeType::ForStmt) {
+        auto fs = static_cast<ForStmt*>(stmt);
+        return inferReturnType(fs->getBody(), localTypes);
     }
     return DataType::Unknown;
 }
@@ -190,6 +201,15 @@ void TypeChecker::visit(VarDeclStmt& node) {
     if (node.hasInitializer()) {
         node.getInitializer()->accept(*this);
         DataType initType = node.getInitializer()->getInferredType();
+        if (node.getVarType() == DataType::Unknown) {
+            if (initType == DataType::Unknown || initType == DataType::Shunno) {
+                diagnostics_.error(node.getSpan(),
+                    "Cannot infer type for 'dhoro' variable '" + node.getName() + "'");
+                node.setVarType(DataType::Sonkha);
+            } else {
+                node.setVarType(initType);
+            }
+        }
         if (node.getInitializer()->getNodeType() == ASTNodeType::InputExpr) {
             node.getInitializer()->setInferredType(node.getVarType());
             initType = node.getVarType();
@@ -200,6 +220,10 @@ void TypeChecker::visit(VarDeclStmt& node) {
                 dataTypeToString(node.getVarType()) + "' with value of type '" +
                 dataTypeToString(initType) + "'");
         }
+    } else if (node.getVarType() == DataType::Unknown) {
+        diagnostics_.error(node.getSpan(),
+            "Variable '" + node.getName() + "' declared with 'dhoro' must be initialized");
+        node.setVarType(DataType::Sonkha);
     }
 
     Symbol sym(node.getName(), node.getVarType(), SymbolCategory::Variable,
@@ -255,6 +279,31 @@ void TypeChecker::visit(WhileStmt& node) {
     loopDepth_--;
 }
 
+void TypeChecker::visit(ForStmt& node) {
+    symbolTable_.enterScope();
+    if (node.getInit()) {
+        node.getInit()->accept(*this);
+    }
+    if (node.getCondition()) {
+        node.getCondition()->accept(*this);
+        DataType condType = node.getCondition()->getInferredType();
+        if (condType != DataType::Sotti && condType != DataType::Sonkha && condType != DataType::Dosomik) {
+            diagnostics_.error(node.getCondition()->getSpan(),
+                "Condition in 'ghuriye' loop must evaluate to 'sotti' or numeric, got '" +
+                dataTypeToString(condType) + "'");
+        }
+    }
+    if (node.getStep()) {
+        node.getStep()->accept(*this);
+    }
+    loopDepth_++;
+    if (node.getBody()) {
+        node.getBody()->accept(*this);
+    }
+    loopDepth_--;
+    symbolTable_.exitScope();
+}
+
 void TypeChecker::visit(BreakStmt& node) {
     if (loopDepth_ == 0) {
         diagnostics_.error(node.getSpan(), "'bondho' (break) cannot be used outside of a loop");
@@ -294,8 +343,8 @@ void TypeChecker::visit(ReturnStmt& node) {
 }
 
 void TypeChecker::visit(PrintStmt& node) {
-    if (node.getExpression()) {
-        node.getExpression()->accept(*this);
+    for (const auto& expr : node.getExpressions()) {
+        if (expr) expr->accept(*this);
     }
 }
 
@@ -424,6 +473,33 @@ void TypeChecker::visit(UnaryExpr& node) {
 }
 
 void TypeChecker::visit(CallExpr& node) {
+    const auto& builtins = getBuiltinFunctions();
+    auto bit = builtins.find(node.getCallee());
+    if (bit != builtins.end()) {
+        const auto& def = bit->second;
+        int argc = static_cast<int>(node.getArguments().size());
+        if (argc < def.minArgs || (def.maxArgs >= 0 && argc > def.maxArgs)) {
+            diagnostics_.error(node.getSpan(),
+                "Built-in function '" + node.getCallee() + "' expects " +
+                std::to_string(def.minArgs) +
+                (def.maxArgs == def.minArgs ? "" : (" to " + std::to_string(def.maxArgs))) +
+                " arguments, got " + std::to_string(argc));
+        }
+        bool allSonkha = true;
+        for (const auto& arg : node.getArguments()) {
+            arg->accept(*this);
+            if (arg->getInferredType() != DataType::Sonkha) {
+                allSonkha = false;
+            }
+        }
+        DataType retType = def.returnType;
+        if (allSonkha && (node.getCallee() == "niratek" || node.getCallee() == "choto" || node.getCallee() == "boro")) {
+            retType = DataType::Sonkha;
+        }
+        node.setInferredType(retType);
+        return;
+    }
+
     auto sym = symbolTable_.lookup(node.getCallee());
     if (!sym.has_value() || sym->category != SymbolCategory::Function) {
         diagnostics_.error(node.getSpan(), "Undeclared function '" + node.getCallee() + "'");

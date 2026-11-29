@@ -46,12 +46,14 @@ private:
     std::unordered_map<std::string, std::vector<RuntimeValue>> globalArrays_;
     std::stack<CallFrame> callStack_;
     std::vector<RuntimeValue> paramQueue_;
+    std::vector<std::string> paramNames_;
     std::unordered_map<std::string, size_t> labelIndices_;
     std::unordered_map<std::string, size_t> functionIndices_;
 
     RuntimeValue resolveValue(const std::string& token);
     void assignValue(const std::string& varName, const RuntimeValue& val);
     RuntimeValue parseLiteral(const std::string& token);
+    bool tryExecuteBuiltin(const std::string& name, int argCount, const std::string& resultTarget);
 };
 
 } // namespace banglascript
