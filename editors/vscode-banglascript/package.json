@@ -134,7 +134,8 @@
   "scripts": {
     "vscode:prepublish": "npm run compile",
     "compile": "tsc -p ./",
-    "watch": "tsc -watch -p ./"
+    "watch": "tsc -watch -p ./",
+    "package": "npx @vscode/vsce package --no-dependencies -o banglascript-language-support-1.0.0.vsix"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",
