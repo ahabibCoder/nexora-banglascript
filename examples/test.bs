@@ -1,61 +1,36 @@
 
-sonkha graph[6][6] = {
-    {0,1,1,0,0,0},
-    {1,0,0,1,1,0},
-    {1,0,0,0,0,1},
-    {0,1,0,0,0,0},
-    {0,1,0,0,0,1},
-    {0,0,1,0,1,0}
-};
+kaj calculateGrade(sonkha marks) {
 
-sotti visited[6];
+    jodi (marks < 0 || marks > 100) {
+        ferot "Invalid Marks";
+    }
 
-kaj DFS(sonkha node) {
-    visited[node] = true;
-    dekhao(node);
-
-    sonkha i = 0;
-
-    jotokhon (i < 6) {
-        jodi (graph[node][i] == 1 && visited[i] == false) {
-            DFS(i);
-        }
-        i = i + 1;
+    jodi (marks >= 80) {
+        ferot "A+";
+    }
+    nahole jodi (marks >= 70) {
+        ferot "A";
+    }
+    nahole jodi (marks >= 60) {
+        ferot "A-";
+    }
+    nahole jodi (marks >= 50) {
+        ferot "B";
+    }
+    nahole jodi (marks >= 40) {
+        ferot "C";
+    }
+    nahole {
+        ferot "Fail";
     }
 }
 
-kaj BFS(sonkha start) {
-    sonkha queue[100];
-    sonkha front = 0;
-    sonkha rear = 0;
+sonkha marks = 85;
 
-    sotti seen[6];
+bakya grade = calculateGrade(marks);
 
-    queue[rear] = start;
-    rear = rear + 1;
-    seen[start] = true;
+dekhao("Student Marks:");
+dekhao(marks);
 
-    jotokhon (front < rear) {
-        sonkha node = queue[front];
-        front = front + 1;
-
-        dekhao(node);
-
-        sonkha i = 0;
-
-        jotokhon (i < 6) {
-            jodi (graph[node][i] == 1 && seen[i] == false) {
-                queue[rear] = i;
-                rear = rear + 1;
-                seen[i] = true;
-            }
-            i = i + 1;
-        }
-    }
-}
-
-dekhao("DFS Traversal:");
-DFS(0);
-
-dekhao("BFS Traversal:");
-BFS(0);
+dekhao("Final Grade:");
+dekhao(grade);
