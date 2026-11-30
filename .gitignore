@@ -1,5 +1,7 @@
-# Build outputs
+# Build & Release outputs
 build/
+build-release/
+release/
 bin/
 lib/
 

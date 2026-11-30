@@ -1,7 +1,7 @@
 {
   "name": "banglascript-language-support",
   "displayName": "BanglaScript Language Support",
-  "description": "Rich language support, syntax highlighting, snippets, and execution for BanglaScript (.bs)",
+  "description": "Rich language support, syntax highlighting, snippets, and zero-config execution for BanglaScript (.bs)",
   "version": "1.0.0",
   "publisher": "nexora",
   "icon": "icons/icon.png",
@@ -79,11 +79,11 @@
       },
       {
         "command": "banglascript.ast",
-        "title": "BanglaScript: Show Abstract Syntax Tree (AST)"
+        "title": "BanglaScript: Show Abstract Syntax Tree"
       },
       {
         "command": "banglascript.tac",
-        "title": "BanglaScript: Show Three-Address Code (TAC)"
+        "title": "BanglaScript: Show Three-Address Code"
       }
     ],
     "menus": {
@@ -105,23 +105,46 @@
         {
           "command": "banglascript.run",
           "when": "resourceExtname == .bs || editorLangId == banglascript",
-          "group": "1_modification"
+          "group": "1_modification@1"
         },
         {
           "command": "banglascript.check",
           "when": "resourceExtname == .bs || editorLangId == banglascript",
-          "group": "1_modification"
+          "group": "1_modification@2"
+        },
+        {
+          "command": "banglascript.compile",
+          "when": "resourceExtname == .bs || editorLangId == banglascript",
+          "group": "1_modification@3"
+        },
+        {
+          "command": "banglascript.ast",
+          "when": "resourceExtname == .bs || editorLangId == banglascript",
+          "group": "1_modification@4"
+        },
+        {
+          "command": "banglascript.tac",
+          "when": "resourceExtname == .bs || editorLangId == banglascript",
+          "group": "1_modification@5"
         }
       ]
     },
+    "keybindings": [
+      {
+        "command": "banglascript.run",
+        "key": "ctrl+alt+r",
+        "mac": "cmd+alt+r",
+        "when": "editorTextFocus && (resourceExtname == .bs || editorLangId == banglascript)"
+      }
+    ],
     "configuration": {
       "type": "object",
       "title": "BanglaScript Configuration",
       "properties": {
         "banglascript.executablePath": {
           "type": "string",
-          "default": "banglascript",
-          "description": "Path to the banglascript or bs CLI executable."
+          "default": "",
+          "description": "Optional custom path to the banglascript or bs executable. Leave empty to auto-discover the installed or portable compiler."
         },
         "banglascript.runInTerminal": {
           "type": "boolean",

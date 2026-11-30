@@ -28,3 +28,8 @@ target_link_libraries(bs PRIVATE
     banglascript_compiler
     banglascript_runtime
 )
+
+if(WIN32)
+    target_link_libraries(banglascript PRIVATE shell32 advapi32)
+    target_link_libraries(bs PRIVATE shell32 advapi32)
+endif()

@@ -1,5 +1,6 @@
 #include "parser/Driver.hpp"
 #include "parser.tab.hpp"
+#include <filesystem>
 #include <fstream>
 #include <sstream>
 
@@ -36,7 +37,20 @@ bool Driver::parseString(const std::string& source, const std::string& filename)
 }
 
 bool Driver::parseFile(const std::string& filepath) {
-    std::ifstream file(filepath);
+    namespace fs = std::filesystem;
+    std::error_code ec;
+    fs::path path = fs::u8path(filepath);
+
+    if (!fs::exists(path, ec)) {
+        diagnostics_.error(SourceSpan(SourcePosition(filepath, 1, 1)), "Source file not found: " + filepath);
+        return false;
+    }
+    if (fs::is_directory(path, ec)) {
+        diagnostics_.error(SourceSpan(SourcePosition(filepath, 1, 1)), "Path is a directory, expected a .bs source file: " + filepath);
+        return false;
+    }
+
+    std::ifstream file(path, std::ios::binary);
     if (!file.is_open()) {
         diagnostics_.error(SourceSpan(SourcePosition(filepath, 1, 1)), "Could not open file: " + filepath);
         return false;
@@ -44,7 +58,17 @@ bool Driver::parseFile(const std::string& filepath) {
 
     std::stringstream buffer;
     buffer << file.rdbuf();
-    return parseString(buffer.str(), filepath);
+    std::string content = buffer.str();
+
+    // Strip UTF-8 BOM if present (common on files created in Windows editors)
+    if (content.size() >= 3 &&
+        static_cast<unsigned char>(content[0]) == 0xEF &&
+        static_cast<unsigned char>(content[1]) == 0xBB &&
+        static_cast<unsigned char>(content[2]) == 0xBF) {
+        content.erase(0, 3);
+    }
+
+    return parseString(content, filepath);
 }
 
 void Driver::updatePosition(uint32_t lines, uint32_t cols) {
