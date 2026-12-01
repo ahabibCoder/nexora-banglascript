@@ -1,36 +1,18 @@
 
-kaj calculateGrade(sonkha marks) {
-
-    jodi (marks < 0 || marks > 100) {
-        ferot "Invalid Marks";
-    }
-
-    jodi (marks >= 80) {
-        ferot "A+";
-    }
-    nahole jodi (marks >= 70) {
-        ferot "A";
-    }
-    nahole jodi (marks >= 60) {
-        ferot "A-";
-    }
-    nahole jodi (marks >= 50) {
-        ferot "B";
-    }
-    nahole jodi (marks >= 40) {
-        ferot "C";
-    }
-    nahole {
-        ferot "Fail";
-    }
-}
-
+sonkha age = 22;
 sonkha marks = 85;
 
-bakya grade = calculateGrade(marks);
+bakya name = "Hujaifa";
+sotti passed = true;
 
-dekhao("Student Marks:");
-dekhao(marks);
+jodi (marks >= 80) {
+    dekhao("Excellent");
+} nahole {
+    dekhao("Try Again");
+}
 
-dekhao("Final Grade:");
-dekhao(grade);
+sonkha total = age + marks;
+
+dekhao(name);
+dekhao(total);
+dekhao(passed);

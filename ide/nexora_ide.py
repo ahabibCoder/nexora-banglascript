@@ -259,6 +259,7 @@ class NexoraIDE:
                                     bg="#181818", fg="#00ff66", insertbackground="#ffffff",
                                     bd=0, padx=8, pady=8)
         self.console_text.tag_configure("error", foreground="#ff5555")
+        self.console_text.tag_configure("info", foreground="#4EC9B0")
         self.console_text.pack(fill=tk.BOTH, expand=True)
 
         # Tab 2: AST Tree
@@ -359,8 +360,24 @@ class NexoraIDE:
     def strip_ansi(self, text):
         return re.sub(r'\x1b\[[0-9;]*[a-zA-Z]', '', text or '')
 
+    def count_tokens(self, code):
+        token_pattern = re.compile(
+            r'//[^\n]*'                                        # single-line comment (ignored)
+            r'|/\*[\s\S]*?\*/'                                 # multi-line comment (ignored)
+            r'|(?P<TOKEN>'
+            r'"(?:[^"\\\n]|\\.)*"'                             # string literal
+            r'|[0-9\u09E6-\u09EF]+\.[0-9\u09E6-\u09EF]+'       # float literal
+            r'|[0-9\u09E6-\u09EF]+'                            # int literal
+            r'|(?:[a-zA-Z_]|[\u0980-\u09E5\u09F0-\u09FF])(?:[a-zA-Z0-9_]|[\u0980-\u09FF])*'  # keyword / identifier
+            r'|==|!=|<=|>=|&&|\|\|'                            # 2-char operators
+            r'|[<>!+\-*/%=(){}\[\],;]'                         # 1-char operators & punctuation
+            r')'
+        )
+        return sum(1 for m in token_pattern.finditer(code) if m.group('TOKEN') is not None)
+
     def run_code(self):
         code = self.editor.get("1.0", tk.END)
+        token_count = self.count_tokens(code)
         stdin_data = None
         input_calls = re.findall(r'\b(nao|নাও)\s*\(', code)
         if input_calls:
@@ -379,7 +396,8 @@ class NexoraIDE:
         temp_file = self.save_temp_source()
         self.notebook.select(self.console_tab)
         self.console_text.delete("1.0", tk.END)
-        self.status_bar.config(text="Executing BanglaScript program in TAC VM...", bg="#0e639c")
+        self.console_text.insert(tk.END, f"[Lexical Info] Total Tokens: {token_count}\n\n", "info")
+        self.status_bar.config(text=f"Executing BanglaScript program in TAC VM... | Tokens: {token_count}", bg="#0e639c")
 
         try:
             cmd = [self.executable, "run", temp_file]
@@ -402,12 +420,12 @@ class NexoraIDE:
                 self.console_text.insert(tk.END, ("\n" if output else "") + errors, "error")
 
             if result.returncode == 0:
-                self.status_bar.config(text="Program Finished (Exit Code: 0)", bg="#107c41")
+                self.status_bar.config(text=f"Program Finished (Exit Code: 0) | Tokens: {token_count}", bg="#107c41")
             else:
-                self.status_bar.config(text=f"Program Failed with errors (Exit Code: {result.returncode})", bg="#a80000")
+                self.status_bar.config(text=f"Program Failed with errors (Exit Code: {result.returncode}) | Tokens: {token_count}", bg="#a80000")
         except Exception as e:
             self.console_text.insert(tk.END, f"\nExecution Error: {str(e)}\n", "error")
-            self.status_bar.config(text="Execution error", bg="#a80000")
+            self.status_bar.config(text=f"Execution error | Tokens: {token_count}", bg="#a80000")
         finally:
             try: os.remove(temp_file)
             except: pass
